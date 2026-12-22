@@ -1,26 +1,77 @@
-name: Review a fresh sheet snapshot
+name: Check the sheet for changes
 
+# Weekly: compare the live sheet with the committed snapshot. Differences are
+# reported in one issue, which closes itself once the snapshot catches up.
+# This never commits or publishes; a person reviews the change first.
 on:
+  schedule:
+    - cron: '17 6 * * 1'
   workflow_dispatch:
 
 permissions:
   contents: read
+  issues: write
+
+concurrency:
+  group: snapshot-health
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.x'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '20'
       - name: Fetch both tabs and prepare a reviewable candidate
         run: python snapshot.py --refresh
       - name: Verify candidate provenance
         run: python snapshot.py
-      - uses: actions/upload-artifact@v4
+      - name: Compare with the committed snapshot
+        id: compare
+        run: |
+          if git diff --quiet -- tests/fixtures/sample_psu_data.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            node tools/snapshot_impact.cjs | tee impact.txt
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: steps.compare.outputs.changed == 'true'
         with:
           name: candidate-snapshot-for-review
           path: |
+            impact.txt
             tests/fixtures/sample_psu_data.json
             tests/fixtures/sheet/
+      - name: Open, update or close the tracking issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CHANGED: ${{ steps.compare.outputs.changed }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TITLE: The tier list has changed since the last snapshot
+        run: |
+          issue="$(gh issue list --state open --app github-actions --limit 100 --json number,title \
+            --jq 'map(select(.title == env.TITLE)) | .[0].number // empty')"
+          if [ "$CHANGED" != "true" ]; then
+            if [ -n "$issue" ]; then
+              gh issue close "$issue" --comment "The committed snapshot matches the sheet again."
+            fi
+            exit 0
+          fi
+          {
+            echo "To update, follow \"Updating the sheet snapshot\" in the README. [Check run]($RUN_URL)."
+            echo
+            echo '```'
+            head -c 60000 impact.txt
+            echo
+            echo '```'
+          } > body.md
+          if [ -n "$issue" ]; then
+            gh issue edit "$issue" --body-file body.md
+          else
+            gh issue create --title "$TITLE" --body-file body.md
+          fi
