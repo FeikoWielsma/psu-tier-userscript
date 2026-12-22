@@ -1,0 +1,9 @@
+{
+  "name": "psu-tier-release-tools",
+  "description": "Store publishing tools, locked separately because they run with store credentials.",
+  "private": true,
+  "dependencies": {
+    "chrome-webstore-upload-cli": "4.0.2",
+    "web-ext": "10.10.0"
+  }
+}

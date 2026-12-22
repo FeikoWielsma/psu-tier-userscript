@@ -22,7 +22,7 @@ const path = require('path');
 const { buildIndex, match } = require('../src/matcher.js');
 
 const root = path.join(__dirname, '..');
-const psuData = JSON.parse(fs.readFileSync(path.join(root, 'psu_data.json'), 'utf8'));
+const { data: psuData } = require('../tests/helpers.js').loadDataset();
 const rules = JSON.parse(fs.readFileSync(path.join(root, 'data', 'normalization_rules.json'), 'utf8'));
 const seed = JSON.parse(fs.readFileSync(path.join(__dirname, 'tweakers_seed.json'), 'utf8'));
 const index = buildIndex(psuData, rules);

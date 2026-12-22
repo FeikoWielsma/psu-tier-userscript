@@ -7,13 +7,7 @@ resets the second. Wattage and efficiency never forward-fill.
 """
 
 import csv
-import json
 import re
-import sys
-
-INPUT_FILE_PROPER = "psu_tier.csv"
-INPUT_FILE_LIMITED = "psu_tier_limited.csv"
-OUTPUT_FILE = "psu_data.json"
 
 # Column indices (0-based) in the gviz CSV export.
 COL_BRAND = 0
@@ -208,24 +202,3 @@ def parse_csv(path, only_limited=False, source_gid=None):
             entries[-1]["source"] = {"gid": str(source_gid), "row": row_number}
 
     return entries
-
-
-def main():
-    proper_entries = parse_csv(INPUT_FILE_PROPER, only_limited=False)
-    limited_entries = parse_csv(INPUT_FILE_LIMITED, only_limited=True)
-    entries = proper_entries + limited_entries
-
-    if not entries:
-        print("ERROR: parsed 0 entries - check the CSV inputs.", file=sys.stderr)
-        sys.exit(1)
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-        json.dump(entries, f, indent=2, ensure_ascii=False)
-    print(
-        f"Extracted {len(proper_entries)} proper + "
-        f"{len(limited_entries)} limited = {len(entries)} "
-        f"PSU entries -> {OUTPUT_FILE}"
-    )
-
-
-if __name__ == "__main__":
-    main()

@@ -28,10 +28,13 @@ test('empty labels do not report perfect accuracy', () => {
 
 test('review typos, wrong product evidence and unsupported bands fail loudly', () => {
     const product = { id: 'a', name: 'Example Alpha' };
+    const identity = { brand: 'Example', model: 'Alpha', wattage: '850W', year: null, form_factor: null,
+        efficiency: null, modularity: null, input_range: null, atx_version: null };
     const good = { id: 'a', productName: product.name, reviewer: 'reviewer', rationale: 'source comparison',
-        status: 'rated', sources: [{ file: 'sheet.csv' }], identities: [{ gid: '123', row: 2 }], maxBand: 'likely' };
+        status: 'rated', sources: [{ file: 'sheet.csv' }], identities: [identity], maxBand: 'likely' };
     validateReview(good, product);
     assert.throws(() => validateReview({ ...good, maxBnad: 'likely' }, product));
+    assert.throws(() => validateReview({ ...good, identities: [{ gid: '123', row: 2 }] }, product));
     assert.throws(() => validateReview({ ...good, productName: 'Other' }, product));
     assert.throws(() => validateReview({ ...good, maxBand: 'certain' }, product));
     assert.throws(() => validateReview({ ...good, status: 'unresolved' }, product));

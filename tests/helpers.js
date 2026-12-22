@@ -18,6 +18,7 @@ function validateRules(rules) {
     for (const field of ['aliases', 'strip']) {
         assert.ok(Array.isArray(rules[field]), `Rules require ${field}`);
         for (const rule of rules[field]) {
+            assert.ok((rule.explains || []).every((value) => /^\d+$/.test(value)), 'explains lists generation numbers');
             assert.equal(typeof rule.pattern, 'string');
             assert.equal(typeof rule.replace, 'string');
             new RegExp(rule.pattern, rule.flags || '');
@@ -32,7 +33,7 @@ function validateRules(rules) {
     }
     assert.ok(rules.thresholds.floor <= rules.thresholds.strong);
     for (const value of Object.values(rules.weights)) assert.ok(Number.isFinite(value) && value >= 0);
-    for (const field of ['revisionWords', 'variantWords', 'familyNoise']) {
+    for (const field of ['revisionWords', 'variantWords', 'editionWords', 'familyNoise']) {
         for (const word of rules.identity[field]) assert.match(word, /^[a-z]+$/);
     }
     for (const field of ['revisionPatterns', 'variantPatterns']) {

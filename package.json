@@ -1,6 +1,6 @@
 {
   "name": "psu-tier-userscript",
-  "version": "2.0.18",
+  "version": "2.0.19",
   "description": "Userscript that shows SPL's PSU Tier List ratings on PCPartPicker and Tweakers.",
   "license": "GPL-3.0-only",
   "private": true,
@@ -16,6 +16,7 @@
     "test:python": "python -m unittest discover -s tests -p test_*.py",
     "test:benchmark": "node tools/benchmark.cjs",
     "snapshot:refresh": "python snapshot.py --refresh",
+    "snapshot:impact": "node tools/snapshot_impact.cjs",
     "validate:release": "python test_suite.py --release",
     "capture": "node tools/live_capture.mjs --capture",
     "smoke": "node tools/live_capture.mjs --smoke",

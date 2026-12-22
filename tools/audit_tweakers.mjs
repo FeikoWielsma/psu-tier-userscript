@@ -23,7 +23,7 @@ const profileDir = path.resolve(__dirname, '.chrome-test-profile');
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const matcher = require('../src/matcher.js');
-const psuData = JSON.parse(fs.readFileSync(path.join(root, 'psu_data.json'), 'utf8'));
+const { data: psuData } = require('../tests/helpers.js').loadDataset();
 const rules = JSON.parse(fs.readFileSync(path.join(root, 'data/normalization_rules.json'), 'utf8'));
 const index = matcher.buildIndex(psuData, rules);
 

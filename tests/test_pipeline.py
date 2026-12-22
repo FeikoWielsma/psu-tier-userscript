@@ -3,6 +3,8 @@
 import csv
 import io
 import json
+import re
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -149,7 +151,7 @@ class FetchTests(unittest.TestCase):
             stage = Path(directory)
             dataset = stage / "data.json"
             metadata = stage / "metadata.json"
-            dataset.write_bytes(snapshot.SNAPSHOT.read_bytes())
+            dataset.write_bytes(b"[]")  # differs from the sources, so a refresh writes
             metadata.write_bytes(snapshot.METADATA.read_bytes())
             expected = {dataset: dataset.read_bytes(), metadata: metadata.read_bytes()}
             original = snapshot.atomic_write
@@ -182,6 +184,52 @@ class FetchTests(unittest.TestCase):
         self.assertEqual(report["quality_after"]["duplicate_identities"][0]["count"], 2)
         self.assertEqual(len(report["quality_after"]["conflicting_tiers"]), 1)
         self.assertEqual(report["quality_after"]["missing_fields"]["year"], 1)
+
+    def test_diff_pairs_changes_and_ignores_row_moves(self):
+        base = dict(snapshot.load_data()[0], notes="old", source={"gid": "1", "row": 5})
+        other = dict(base, model="Unrelated", series="Unrelated", odm="Elsewhere", wattage="1W")
+        moved = dict(base, source={"gid": "1", "row": 50})
+        report = snapshot.semantic_diff([base], [moved])
+        self.assertEqual((report["added"], report["removed"], report["changed"]), ([], [], []))
+        renamed = dict(moved, model=base["model"] + " Gen 1", notes="new")
+        report = snapshot.semantic_diff([base], [renamed, other])
+        self.assertEqual([e["model"] for e in report["added"]], ["Unrelated"])
+        self.assertEqual(report["removed"], [])
+        self.assertEqual(
+            report["changed"][0]["changes"],
+            {"model": [base["model"], renamed["model"]], "notes": ["old", "new"]},
+        )
+
+    def test_repeated_refresh_still_diffs_against_the_last_commit(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            data = root / "tests/fixtures/data.json"
+            metadata = root / "tests/fixtures/sheet/metadata.json"
+            git = ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
+            with (
+                patch.object(snapshot, "ROOT", root),
+                patch.object(snapshot, "SNAPSHOT", data),
+                patch.object(snapshot, "METADATA", metadata),
+                patch("builtins.print"),
+            ):
+
+                def refresh(*rows):
+                    with patch("fetch_sheet.fetch", return_value=csv_text([header(), *rows])):
+                        snapshot.refresh()
+                    return json.loads((metadata.parent / "diff.json").read_text(encoding="utf-8"))
+
+                limited = row(series="Limited", tier="C*")
+                with patch.object(snapshot, "committed_data", return_value=[]):
+                    refresh(row(), limited)
+                for command in (["init", "-q"], ["add", "."], ["commit", "-qm", "base"]):
+                    subprocess.run([*git, *command], cwd=root, check=True, capture_output=True)
+                refresh(row(tier="B"), limited)
+                report = refresh(row(tier="B"), limited, row(series="Beta"))
+                self.assertEqual([e["series"] for e in report["added"]], ["Beta"])
+                self.assertEqual(report["changed"][0]["changes"], {"tier": ["A", "B"]})
+                before = metadata.read_bytes()
+                refresh(row(tier="B"), limited, row(series="Beta"))
+                self.assertEqual(metadata.read_bytes(), before)
 
 
 class BuildTests(unittest.TestCase):
@@ -278,13 +326,25 @@ class BuildTests(unittest.TestCase):
 
     def test_release_workflow_signs_a_copy_of_the_extension(self):
         workflow = (snapshot.ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
-        signing = workflow.split("npx web-ext sign", 1)[1].split("\n", 1)[0]
+        signing = workflow.split("/web-ext sign", 1)[1].split("\n", 1)[0]
         self.assertIn("--source-dir dist-extension-sign", signing)
         self.assertNotIn("--source-dir dist-extension ", signing)
         self.assertIn("cp -a dist-extension dist-extension-sign", workflow)
-        self.assertIn("chrome-webstore-upload-cli@4", workflow)
-        self.assertNotIn("chrome-webstore-upload-cli@3", workflow)
         self.assertIn("PUBLISHER_ID:", workflow)
+
+    def test_workflows_run_only_pinned_code(self):
+        for path in (snapshot.ROOT / ".github/workflows").glob("*.yml"):
+            workflow = path.read_text(encoding="utf-8")
+            self.assertNotIn("npx", workflow, path.name)
+            # ubuntu-latest once moved to a release Playwright did not support.
+            self.assertNotRegex(workflow, r"runs-on: \S+-latest", path.name)
+            for action in re.findall(r"uses: (\S+)", workflow):
+                self.assertRegex(action, r"@[0-9a-f]{40}$", path.name)
+        tools = json.loads(
+            (snapshot.ROOT / "tools/release/package.json").read_text(encoding="utf-8")
+        )
+        for name, version in tools["dependencies"].items():
+            self.assertRegex(version, r"^\d+\.\d+\.\d+$", name)
 
     def test_packaging_does_not_remove_unknown_user_files(self):
         unknown = self.directory / "dist-extension/do-not-delete.txt"

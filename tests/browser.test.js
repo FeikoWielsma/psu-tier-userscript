@@ -143,6 +143,26 @@ test('narrow screen: popup and keyboard controls remain usable; panel preference
     }
 });
 
+test('popup: outside clicks keep the focus they gave, dismissal returns it to the badge', async (t) => {
+    const page = await setup(t, 'tweakers', 'tweakers-real.html');
+    await page.evaluate(() => document.body.insertAdjacentHTML('afterbegin', '<input id="search">'));
+    const badge = page.locator('.psu-tier-badge').first();
+    const popup = page.locator('#psu-tier-popup');
+    const badgeFocused = () => badge.evaluate((el) => el === document.activeElement);
+    await badge.click();
+    await popup.waitFor();
+    await page.locator('#search').click();
+    await page.keyboard.type('corsair');
+    assert.equal(await popup.count(), 0);
+    assert.equal(await page.locator('#search').inputValue(), 'corsair');
+    await badge.click();
+    await page.keyboard.press('Escape');
+    assert.equal(await badgeFocused(), true);
+    await badge.click();
+    await popup.getByRole('button', { name: 'Close' }).click();
+    assert.equal(await badgeFocused(), true);
+});
+
 test('packaged extension injects its content script through the actual manifest', async (t) => {
     const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'psu-extension-'));
     const extension = path.join(root, 'dist-extension');

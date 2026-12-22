@@ -54,6 +54,18 @@
     return out;
   }
 
+  // Generations an alias rule states it has translated (see `explains`).
+  function explainedGenerations(name, ruleList) {
+    const out = new Set();
+    let text = name;
+    for (const rule of (ruleList || [])) {
+      const next = applyRules(text, [rule]);
+      if (next !== text) (rule.explains || []).forEach((value) => out.add(value));
+      text = next;
+    }
+    return out;
+  }
+
   // `strip` rules run on BOTH product names and candidate models: they remove
   // descriptors that are inconsistent across the sheet/PCPP/Tweakers and never
   // identify a model (ATX version tags, "80+" rating prefix, ...).
@@ -66,7 +78,7 @@
   // Aliases are applied first so documented storefront/sheet naming mappings
   // (e.g. SF 2018 -> SF Platinum 2019) remain explicit in the rules.
   function qualifiersOf(name, wattage, rules, brandTokenCount = 0) {
-    const out = { generation: [], year: [], revision: [], label: [], standard: [], variant: [] };
+    const out = { generation: [], hardwareGen: [], year: [], revision: [], label: [], standard: [], variant: [] };
     let text = name.toLowerCase();
     const identity = rules.identity || {};
     for (const word of identity.revisionWords || []) {
@@ -91,6 +103,14 @@
     });
     text = text.replace(/\b(gray|grey|black|green)\s+label\b/g, (_all, value) => {
       out.label.push(value === 'grey' ? 'gray' : value);
+      return ' ';
+    });
+    // "Gen 5" (or "PCIe Gen 4") names a PCIe connector standard, but a bare
+    // "Gen 1".."Gen 4" is a product generation. It is kept apart from V2/II:
+    // Corsair's "RM850e V2" is the 2023 unit the sheet files under "Gen 1".
+    text = text.replace(/\bpci[\s-]*e?[\s-]*gen\s*\d+(?:\.\d+)?\b/g, ' ');
+    text = text.replace(/\bgen\s*([1-4])\b(?!\.\d)/g, (_all, value) => {
+      out.hardwareGen.push(value);
       return ' ';
     });
     text = text.replace(/\b(?:atx|pci[e-]*|gen)\s*\d+(?:\.\d+)?\b/g, ' ')
@@ -403,10 +423,11 @@
     const score = denom > 0 ? Math.min(1, interW / denom) : 0;
     return {
       score,
+      // Words that name the sheet model but are absent from the product title.
+      omitted: unexplained.filter((t) => !spent.has(t) && !pCounts[t] && isNamingToken(t, generic)),
       unexplainedNames: Object.keys(pUnmatched).filter((t) => pUnmatched[t] > 0 && !candCounts[t] && isNamingToken(t, generic)).length,
       distinctiveMatched,
-      coverageP: prodW > 0 ? Math.min(1, interW / prodW) : 0, // share of product explained
-      candHasDistinctive: candTokens.some((t) => tokenWeight(t, generic) >= 1)
+      coverageP: prodW > 0 ? Math.min(1, interW / prodW) : 0 // share of product explained
     };
   }
 
@@ -420,6 +441,7 @@
     if (signals == null || typeof signals === 'number') signals = { wattage: signals || 0 };
     const generic = new Set(rules.generic || []);
     const noise = new Set(rules.noise || []);
+    const editions = new Set((rules.identity || {}).editionWords || []);
     const thresholds = rules.thresholds || { strong: 0.75, likely: 0.45, floor: 0.45 };
     const alpha = rules.weights && rules.weights.candidateMiss != null ? rules.weights.candidateMiss : 0.35;
     const beta = rules.weights && rules.weights.productMiss != null ? rules.weights.productMiss : 0.2;
@@ -449,7 +471,13 @@
     const original = qualifiersOf(fullName, productWattage, rules, rawBrand ? rawTokens.length - rawBrand.rest.length : 0);
     // An alias can explain a year-to-generation mapping, but cannot silently
     // erase or rewrite an explicit conflicting generation supplied by a shop.
-    if (original.generation.some((value) => !qualifiers.generation.includes(value))) return null;
+    // Only an alias that declares the generation it `explains` may do so, and
+    // such a translation is an inference, so the match stays likely.
+    const unmapped = ['generation', 'hardwareGen'].flatMap((key) =>
+      original[key].filter((value) => !qualifiers[key].includes(value)));
+    const explained = unmapped.length ? explainedGenerations(fullName, rules.aliases) : new Set();
+    if (unmapped.some((value) => !explained.has(value))) return null;
+    const translated = unmapped.length > 0;
     for (const key of ['revision', 'label', 'standard']) {
       qualifiers[key] = [...new Set([...original[key], ...qualifiers[key]])];
     }
@@ -489,7 +517,7 @@
       if (prodEffs.size && candEff && !prodEffs.has(candEff)) continue;
 
       // An entry can have several "/"-alias token sets; take its best.
-      let local = { score: 0, distinctiveMatched: 0, coverageP: 0, candHasDistinctive: false, unexplainedNames: 0 };
+      let local = { score: 0, distinctiveMatched: 0, coverageP: 0, unexplainedNames: 0, omitted: [] };
       for (const candTokens of entry._tokens) {
         const r = scoreTokens(productTokens, candTokens, generic, alpha, beta, betaNamed);
         if (!r.unexplainedNames && r.score > local.score) local = r;
@@ -527,7 +555,9 @@
       }
 
       if (confidence < thresholds.floor) continue;
-      scored.push({ entry, confidence: confidence, distinctive: local.distinctiveMatched, uncertain: evidence.uncertain });
+      // "Leadex VIII Platinum" is not known to be the "Leadex VIII Platinum Pro".
+      const uncertain = evidence.uncertain || translated || local.omitted.some((t) => editions.has(t));
+      scored.push({ entry, confidence, distinctive: local.distinctiveMatched, uncertain, omitted: local.omitted });
     }
 
     if (!scored.length) return null;
@@ -548,7 +578,12 @@
     // marks them uncertain and shows the rival in the alternates list, rather
     // than stating one tier as settled.
     const gap = thresholds.ambiguousGap != null ? thresholds.ambiguousGap : 0.02;
+    // When the title leaves out a word that names the winner ("Hydro" for the
+    // sheet's "Hydro K"), every other surviving model that does not need that
+    // word fits the title just as well ("Hydro PRO"), whatever the scores say.
+    const fitsWithoutWinnersName = (s) => best.omitted.some((t) => !s.omitted.includes(t));
     const rivals = unique.filter((s) => s !== best && (best.confidence - s.confidence <= gap
+      || fitsWithoutWinnersName(s)
       || ((s.uncertain || best.uncertain || (s.entry.year !== best.entry.year
         && !qualifiers.year.length && !qualifiers.generation.length))
         && s.entry._families.some((family) => family && best.entry._families.includes(family)))));

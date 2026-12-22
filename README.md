@@ -172,11 +172,13 @@ Edit [`data/normalization_rules.json`](data/normalization_rules.json):
 - `strip` — remove descriptors that differ across sources and never identify a
   model (ATX version tags, the `80+` prefix, …); applied to both sides.
 - `generic` / `noise` — words that score low / are dropped.
-- `identity` — meaningful revision, variant and family vocabulary.
+- `identity` — meaningful revision, variant, edition and family vocabulary. A title
+  that omits an `editionWords` entry ("Pro") can only be a likely match.
 - `thresholds` / `weights` — match bands and scoring balance.
 
 Identity qualifiers are checked before descriptors are stripped. Aliases must
-not erase explicit conflicting generations. Include wrong-model and forbidden
+not erase explicit conflicting generations. One that translates a shop's numbering
+("RM850e V2" is the 2023 unit) has to list it in `explains`, and stays likely. Include wrong-model and forbidden
 alternate assertions when changing naming rules.
 
 Add a case to [`tests/corpus.json`](tests/corpus.json), run `npm test`, done.
@@ -218,20 +220,27 @@ node tools/benchmark.cjs --holdout
 ### Updating the sheet snapshot
 
 ```bash
-python snapshot.py --refresh
+python snapshot.py --refresh            # download, parse and diff against the last commit
+node tools/snapshot_impact.cjs          # what changes for users and for reviewed labels
+node tools/snapshot_impact.cjs --accept # after re-checking the listed reviews
 ```
 
-Review the frozen exports, `tests/fixtures/sheet/diff.json`, metadata and parsed
-snapshot together. Check changed names, generations, tiers, duplicate identities,
-conflicts and missing fields against the source rows. Update affected regression
-expectations and reviewed benchmark labels from source evidence, not matcher
-predictions. Dataset changes intentionally invalidate benchmark hash policies.
-Run the full release gate, inspect its reports, and commit the complete snapshot
-bundle and justified expectation changes before tagging a release.
+`tests/fixtures/sheet/diff.json` lists every added, removed and changed unit,
+including notes, ODM and platform. Rows that only moved are not changes, and
+refreshing again before committing keeps the full diff.
 
-`python generate_userscript.py` builds from the committed snapshot. `--data PATH`
-selects alternative data for local investigation; the release gate always uses
-the committed snapshot. Refreshing never publishes.
+Benchmark reviews cite units by content, not by row number. The impact report
+names reviews whose unit was renamed or removed (fix those labels) and reviews a
+new unit might affect (re-check those). `--accept` records the check; it never
+edits a label, and refuses while a cited unit is missing. Base label and corpus
+changes on source evidence, not on matcher predictions.
+
+Then run the full release gate and commit the snapshot, evidence and expectation
+changes together. Refreshing never publishes.
+
+The builds, benchmark, CSS generator and audit tools all read this one snapshot.
+`python generate_userscript.py --data PATH` selects other data for local
+investigation; the release gate always uses the committed snapshot.
 
 ### What the tests measure
 
@@ -274,8 +283,14 @@ source/test inputs must still match the successful validation attestation.
 Signed Firefox packages, when present, must preserve the tested application
 files. This content comparison does not verify Mozilla's signature itself.
 
-The manually dispatched snapshot-health workflow produces a candidate refresh
-artifact for review. It neither commits changes nor publishes a release.
+The snapshot-health workflow compares the live sheet with the snapshot every
+Monday. It reports differences in one GitHub issue, attaches the candidate, and
+closes the issue once the snapshot catches up. It never commits or publishes.
+GitHub pauses scheduled workflows after 60 days without repository activity.
+
+Workflow actions are pinned to commits. The store publishing tools, which run
+with store credentials, are locked in `tools/release`. Dependabot proposes
+updates to both monthly.
 
 ## ☕ Support development
 

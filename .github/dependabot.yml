@@ -1,0 +1,17 @@
+# Actions and publishing tools are pinned; this keeps the pins from going stale.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']
+  - package-ecosystem: npm
+    directory: /tools/release
+    schedule:
+      interval: monthly
+    groups:
+      release-tools:
+        patterns: ['*']

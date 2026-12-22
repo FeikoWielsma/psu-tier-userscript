@@ -8,7 +8,6 @@ on:
       tag:
         description: Release tag whose validated psutier-extension.zip to upload
         required: true
-        default: v2.0.18
         type: string
       mode:
         description: status only reports the store item; upload submits the release zip
@@ -24,12 +23,25 @@ permissions:
 
 jobs:
   chrome:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '20'
+
+      - name: Install locked store publishing tools
+        run: npm ci --prefix tools/release --ignore-scripts
+
       - name: Download the validated extension archive
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release download "${{ inputs.tag }}" --repo "${{ github.repository }}" --pattern psutier-extension.zip --output psutier-extension.zip
+          TAG: ${{ inputs.tag }}
+        run: |
+          gh release download "$TAG" --pattern psutier-extension.zip --pattern release-validation.json
+          expected="$(jq -er '.artifacts["psutier-extension.zip"]' release-validation.json)"
+          echo "$expected  psutier-extension.zip" | sha256sum --check
 
       - name: Read Chrome Web Store item status
         env:
@@ -131,4 +143,4 @@ jobs:
             process.exit(1);
           }
           EOF
-          npx --yes chrome-webstore-upload-cli@4 --source psutier-extension.zip
+          tools/release/node_modules/.bin/chrome-webstore-upload --source psutier-extension.zip

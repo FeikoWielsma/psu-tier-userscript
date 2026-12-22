@@ -1,7 +1,7 @@
 {
-  "datasetSha256": "46f25d75bd1fac9e22544c4d791e3f5aeefe59eec4c2e25d3e24be7855d76727",
-  "reviewMethod": "Saved names/specifications compared with frozen sheet before holdout predictions were inspected. Reviewed by Codex; no human or manufacturer verification. Conflicting or insufficient evidence stays unresolved.",
-  "holdoutStatus": "Fresh family-disjoint holdout selected after matcher implementation; excludes development sample and curated regression families. Conditional saved-frame remainder, not a live-catalog accuracy estimate. First evaluation revealed a demonstrable Vida Lite label error; corrected against proper row 1063. No matcher or rule changes followed holdout inspection. Gamdias extra B suffix remains a documented conservative miss.",
+  "datasetSha256": "495b37900ed23807a40b242233d4e9486b9f27b6abbb7195714099fdd0baafae",
+  "reviewMethod": "Saved names/specifications compared with frozen sheet before holdout predictions were inspected. Reviewed by Codex; no human or manufacturer verification. Conflicting or insufficient evidence stays unresolved. Identities are cited by sheet content, not row number. Records whose cited unit changed in the 2026-12-22 snapshot were compared again and say so in their rationale.",
+  "holdoutStatus": "Fresh family-disjoint holdout selected after matcher implementation; excludes development sample and curated regression families. Conditional saved-frame remainder, not a live-catalog accuracy estimate. First evaluation revealed a demonstrable Vida Lite label error; corrected against the sheet. Version 2.0.19 matcher changes were compared across the full saved frames, including these products, so this is no longer an untouched holdout. Gamdias extra B suffix remains a documented conservative miss.",
   "records": [
     {
       "id": "pcpp:a50939681aa8e32d7157",
@@ -14,25 +14,24 @@
           "url": null
         },
         {
-          "file": "tests/fixtures/sheet/proper.csv",
-          "gid": "1078495601",
-          "row": 131
+          "file": "tests/fixtures/sheet/proper.csv"
         },
         {
-          "file": "tests/fixtures/sheet/limited.csv",
-          "gid": "931697732",
-          "row": 155
+          "file": "tests/fixtures/sheet/limited.csv"
         }
       ],
       "status": "rated",
       "identities": [
         {
-          "gid": "1078495601",
-          "row": 131
-        },
-        {
-          "gid": "931697732",
-          "row": 155
+          "brand": "Apevia",
+          "model": "Prestige Standard",
+          "wattage": "600/700/800W",
+          "year": "2019",
+          "form_factor": "ATX",
+          "efficiency": "80+ Gold",
+          "modularity": "No",
+          "input_range": "Full",
+          "atx_version": "ATX 2.x"
         }
       ],
       "rationale": "Saved name and specifications compared with: Apevia Prestige Standard (600/700/800W, 80+ Gold, No); Apevia Prestige Standard (600/700/800W, 80+ Gold, No). Listing leaves a generation/label unspecified or uses a blanket brand rating; allow only likely.",
@@ -49,16 +48,21 @@
           "url": null
         },
         {
-          "file": "tests/fixtures/sheet/proper.csv",
-          "gid": "1078495601",
-          "row": 618
+          "file": "tests/fixtures/sheet/proper.csv"
         }
       ],
       "status": "rated",
       "identities": [
         {
-          "gid": "1078495601",
-          "row": 618
+          "brand": "Gamdias",
+          "model": "Kratos M1",
+          "wattage": "550-750W",
+          "year": "2020",
+          "form_factor": "ATX",
+          "efficiency": "80+ Bronze",
+          "modularity": "No",
+          "input_range": "Full",
+          "atx_version": "ATX 2.x"
         }
       ],
       "rationale": "Saved name and specifications compared with: Gamdias Kratos M1 (550-750W, 80+ Bronze, No).",
@@ -75,16 +79,21 @@
           "url": null
         },
         {
-          "file": "tests/fixtures/sheet/proper.csv",
-          "gid": "1078495601",
-          "row": 459
+          "file": "tests/fixtures/sheet/proper.csv"
         }
       ],
       "status": "rated",
       "identities": [
         {
-          "gid": "1078495601",
-          "row": 459
+          "brand": "DeepCool (GamerStorm)",
+          "model": "PN-M",
+          "wattage": "650-850W",
+          "year": "2024",
+          "form_factor": "ATX",
+          "efficiency": "80+ Gold",
+          "modularity": "Full",
+          "input_range": "Full",
+          "atx_version": "ATX 3.x"
         }
       ],
       "rationale": "Saved name and specifications compared with: DeepCool (GamerStorm) PN-M (650-850W, 80+ Gold, Full).",
@@ -101,16 +110,21 @@
           "url": null
         },
         {
-          "file": "tests/fixtures/sheet/proper.csv",
-          "gid": "1078495601",
-          "row": 145
+          "file": "tests/fixtures/sheet/proper.csv"
         }
       ],
       "status": "rated",
       "identities": [
         {
-          "gid": "1078495601",
-          "row": 145
+          "brand": "Aresgame (Pystar)",
+          "model": "All PSUs",
+          "wattage": null,
+          "year": null,
+          "form_factor": null,
+          "efficiency": null,
+          "modularity": null,
+          "input_range": null,
+          "atx_version": null
         }
       ],
       "rationale": "Saved name and specifications compared with: Aresgame (Pystar) All PSUs (None, None, None). Listing leaves a generation/label unspecified or uses a blanket brand rating; allow only likely.",
@@ -127,16 +141,21 @@
           "url": null
         },
         {
-          "file": "tests/fixtures/sheet/proper.csv",
-          "gid": "1078495601",
-          "row": 429
+          "file": "tests/fixtures/sheet/proper.csv"
         }
       ],
       "status": "rated",
       "identities": [
         {
-          "gid": "1078495601",
-          "row": 429
+          "brand": "Cougar",
+          "model": "VTE",
+          "wattage": "400/500/600W",
+          "year": "2017",
+          "form_factor": "ATX",
+          "efficiency": "80+ Bronze",
+          "modularity": "No",
+          "input_range": "Full",
+          "atx_version": "ATX 2.x"
         }
       ],
       "rationale": "Saved name and specifications compared with: Cougar VTE (400/500/600W, 80+ Bronze, No).",
@@ -153,19 +172,24 @@
           "url": null
         },
         {
-          "file": "tests/fixtures/sheet/proper.csv",
-          "gid": "1078495601",
-          "row": 1063
+          "file": "tests/fixtures/sheet/proper.csv"
         }
       ],
       "status": "rated",
       "identities": [
         {
-          "gid": "1078495601",
-          "row": 1063
+          "brand": "Vida",
+          "model": "Lite",
+          "wattage": "500/600/750W",
+          "year": "2024",
+          "form_factor": "ATX",
+          "efficiency": "Unrated/None",
+          "modularity": "No",
+          "input_range": "230V",
+          "atx_version": "ATX 2.x"
         }
       ],
-      "rationale": "Vida Lite is explicitly listed at proper row 1063 for 500/600/750 W, non-modular, unrated efficiency. Initial absent-brand label was a reviewer error corrected after first evaluation; matcher unchanged.",
+      "rationale": "Vida Lite is explicitly listed in the sheet for 500/600/750 W, non-modular, unrated efficiency. Initial absent-brand label was a reviewer error corrected after first evaluation; matcher unchanged.",
       "maxBand": "strong"
     },
     {
@@ -209,16 +233,21 @@
           "url": null
         },
         {
-          "file": "tests/fixtures/sheet/proper.csv",
-          "gid": "1078495601",
-          "row": 523
+          "file": "tests/fixtures/sheet/proper.csv"
         }
       ],
       "status": "rated",
       "identities": [
         {
-          "gid": "1078495601",
-          "row": 523
+          "brand": "EVGA",
+          "model": "SuperNOVA GQ",
+          "wattage": "850/1000W",
+          "year": "2016",
+          "form_factor": "ATX",
+          "efficiency": "80+ Gold",
+          "modularity": "Semi",
+          "input_range": "Full",
+          "atx_version": "ATX 2.x"
         }
       ],
       "rationale": "Saved name and specifications compared with: EVGA SuperNOVA GQ (850/1000W, 80+ Gold, Semi).",
@@ -235,16 +264,21 @@
           "url": null
         },
         {
-          "file": "tests/fixtures/sheet/proper.csv",
-          "gid": "1078495601",
-          "row": 356
+          "file": "tests/fixtures/sheet/proper.csv"
         }
       ],
       "status": "rated",
       "identities": [
         {
-          "gid": "1078495601",
-          "row": 356
+          "brand": "Corsair",
+          "model": "CX-m 2025 (Black Label, ATX 3.1)",
+          "wattage": "650/750W",
+          "year": "2025",
+          "form_factor": "ATX",
+          "efficiency": "80+ Bronze",
+          "modularity": "Full",
+          "input_range": "Full",
+          "atx_version": "ATX 3.x"
         }
       ],
       "rationale": "Saved name and specifications compared with: Corsair CX-m 2025 (Black Label, ATX 3.1) (650/750W, 80+ Bronze, Full).",
@@ -276,16 +310,21 @@
           "url": null
         },
         {
-          "file": "tests/fixtures/sheet/proper.csv",
-          "gid": "1078495601",
-          "row": 621
+          "file": "tests/fixtures/sheet/proper.csv"
         }
       ],
       "status": "rated",
       "identities": [
         {
-          "gid": "1078495601",
-          "row": 621
+          "brand": "Gamemax",
+          "model": "All PSUs",
+          "wattage": null,
+          "year": null,
+          "form_factor": null,
+          "efficiency": null,
+          "modularity": null,
+          "input_range": null,
+          "atx_version": null
         }
       ],
       "rationale": "Saved name and specifications compared with: Gamemax All PSUs (None, None, None). Listing leaves a generation/label unspecified or uses a blanket brand rating; allow only likely.",
@@ -317,16 +356,21 @@
           "url": null
         },
         {
-          "file": "tests/fixtures/sheet/limited.csv",
-          "gid": "931697732",
-          "row": 599
+          "file": "tests/fixtures/sheet/limited.csv"
         }
       ],
       "status": "rated",
       "identities": [
         {
-          "gid": "931697732",
-          "row": 599
+          "brand": "EVGA",
+          "model": "G Series GE",
+          "wattage": "500-800W",
+          "year": "2023",
+          "form_factor": "ATX",
+          "efficiency": "80+ Gold",
+          "modularity": "No",
+          "input_range": "Full",
+          "atx_version": "ATX 2.x"
         }
       ],
       "rationale": "Saved name and specifications compared with: EVGA G Series GE (500-800W, 80+ Gold, No).",
@@ -343,16 +387,21 @@
           "url": null
         },
         {
-          "file": "tests/fixtures/sheet/proper.csv",
-          "gid": "1078495601",
-          "row": 355
+          "file": "tests/fixtures/sheet/proper.csv"
         }
       ],
       "status": "rated",
       "identities": [
         {
-          "gid": "1078495601",
-          "row": 355
+          "brand": "Corsair",
+          "model": "CX-m 2021 (Black Label)",
+          "wattage": "550/650/750W",
+          "year": "2021",
+          "form_factor": "ATX",
+          "efficiency": "80+ Bronze",
+          "modularity": "Semi",
+          "input_range": "Full",
+          "atx_version": "ATX 2.x"
         }
       ],
       "rationale": "Saved name and specifications compared with: Corsair CX-m 2021 (Black Label) (550/650/750W, 80+ Bronze, Semi).",
@@ -369,16 +418,21 @@
           "url": null
         },
         {
-          "file": "tests/fixtures/sheet/proper.csv",
-          "gid": "1078495601",
-          "row": 900
+          "file": "tests/fixtures/sheet/proper.csv"
         }
       ],
       "status": "rated",
       "identities": [
         {
-          "gid": "1078495601",
-          "row": 900
+          "brand": "SilverStone",
+          "model": "Extreme Bronze",
+          "wattage": "350/500W",
+          "year": "2024",
+          "form_factor": "SFX",
+          "efficiency": "80+ Bronze",
+          "modularity": "No",
+          "input_range": "Full",
+          "atx_version": "ATX 2.x"
         }
       ],
       "rationale": "Saved name and specifications compared with: SilverStone Extreme Bronze (350/500W, 80+ Bronze, No).",
@@ -395,16 +449,21 @@
           "url": null
         },
         {
-          "file": "tests/fixtures/sheet/proper.csv",
-          "gid": "1078495601",
-          "row": 459
+          "file": "tests/fixtures/sheet/proper.csv"
         }
       ],
       "status": "rated",
       "identities": [
         {
-          "gid": "1078495601",
-          "row": 459
+          "brand": "DeepCool (GamerStorm)",
+          "model": "PN-M",
+          "wattage": "650-850W",
+          "year": "2024",
+          "form_factor": "ATX",
+          "efficiency": "80+ Gold",
+          "modularity": "Full",
+          "input_range": "Full",
+          "atx_version": "ATX 3.x"
         }
       ],
       "rationale": "Saved name and specifications compared with: DeepCool (GamerStorm) PN-M (650-850W, 80+ Gold, Full).",
@@ -421,16 +480,21 @@
           "url": null
         },
         {
-          "file": "tests/fixtures/sheet/proper.csv",
-          "gid": "1078495601",
-          "row": 347
+          "file": "tests/fixtures/sheet/proper.csv"
         }
       ],
       "status": "rated",
       "identities": [
         {
-          "gid": "1078495601",
-          "row": 347
+          "brand": "Corsair",
+          "model": "AX (Grey Label)",
+          "wattage": "850/1000W",
+          "year": "2018",
+          "form_factor": "ATX",
+          "efficiency": "80+ Titanium",
+          "modularity": "Full",
+          "input_range": "Full",
+          "atx_version": "ATX 2.x"
         }
       ],
       "rationale": "Saved name and specifications compared with: Corsair AX (Grey Label) (850/1000W, 80+ Titanium, Full). Listing leaves a generation/label unspecified or uses a blanket brand rating; allow only likely.",
@@ -447,43 +511,54 @@
           "url": null
         },
         {
-          "file": "tests/fixtures/sheet/proper.csv",
-          "gid": "1078495601",
-          "row": 511
-        },
-        {
-          "file": "tests/fixtures/sheet/proper.csv",
-          "gid": "1078495601",
-          "row": 512
-        },
-        {
-          "file": "tests/fixtures/sheet/proper.csv",
-          "gid": "1078495601",
-          "row": 513
-        },
-        {
-          "file": "tests/fixtures/sheet/proper.csv",
-          "gid": "1078495601",
-          "row": 514
+          "file": "tests/fixtures/sheet/proper.csv"
         }
       ],
       "status": "rated",
       "identities": [
         {
-          "gid": "1078495601",
-          "row": 511
+          "brand": "EVGA",
+          "model": "G Series GD 2019 - R1/V1",
+          "wattage": "500/600/700W",
+          "year": "2019",
+          "form_factor": "ATX",
+          "efficiency": "80+ Gold",
+          "modularity": "No",
+          "input_range": "Full",
+          "atx_version": "ATX 2.x"
         },
         {
-          "gid": "1078495601",
-          "row": 512
+          "brand": "EVGA",
+          "model": "G Series GD 2019 - B1",
+          "wattage": "500/600/700W",
+          "year": "2019",
+          "form_factor": "ATX",
+          "efficiency": "80+ Gold",
+          "modularity": "No",
+          "input_range": "Full",
+          "atx_version": "ATX 2.x"
         },
         {
-          "gid": "1078495601",
-          "row": 513
+          "brand": "EVGA",
+          "model": "G Series GD 2022 - R3",
+          "wattage": "500/600/700W",
+          "year": "2022",
+          "form_factor": "ATX",
+          "efficiency": "80+ Gold",
+          "modularity": "No",
+          "input_range": "Full",
+          "atx_version": "ATX 2.x"
         },
         {
-          "gid": "1078495601",
-          "row": 514
+          "brand": "EVGA",
+          "model": "G Series GD 2022 - BC",
+          "wattage": "500/600/700W",
+          "year": "2022",
+          "form_factor": "ATX",
+          "efficiency": "80+ Gold",
+          "modularity": "No",
+          "input_range": "Full",
+          "atx_version": "ATX 2.x"
         }
       ],
       "rationale": "Saved name and specifications compared with: EVGA G Series GD 2019 - R1/V1 (500/600/700W, 80+ Gold, No); EVGA G Series GD 2019 - B1 (500/600/700W, 80+ Gold, No); EVGA G Series GD 2022 - R3 (500/600/700W, 80+ Gold, No); EVGA G Series GD 2022 - BC (500/600/700W, 80+ Gold, No). Listing leaves a generation/label unspecified or uses a blanket brand rating; allow only likely.",
@@ -500,16 +575,21 @@
           "url": null
         },
         {
-          "file": "tests/fixtures/sheet/proper.csv",
-          "gid": "1078495601",
-          "row": 820
+          "file": "tests/fixtures/sheet/proper.csv"
         }
       ],
       "status": "rated",
       "identities": [
         {
-          "gid": "1078495601",
-          "row": 820
+          "brand": "Seasonic",
+          "model": "S12III",
+          "wattage": "500/550/650W",
+          "year": "2019",
+          "form_factor": "ATX",
+          "efficiency": "80+ Bronze",
+          "modularity": "No",
+          "input_range": "Full",
+          "atx_version": "ATX 2.x"
         }
       ],
       "rationale": "Saved name and specifications compared with: Seasonic S12III (500/550/650W, 80+ Bronze, No).",
@@ -526,16 +606,21 @@
           "url": null
         },
         {
-          "file": "tests/fixtures/sheet/proper.csv",
-          "gid": "1078495601",
-          "row": 351
+          "file": "tests/fixtures/sheet/proper.csv"
         }
       ],
       "status": "rated",
       "identities": [
         {
-          "gid": "1078495601",
-          "row": 351
+          "brand": "Corsair",
+          "model": "CX-m 2013 (Green Label)",
+          "wattage": "430/500/600W",
+          "year": "2013",
+          "form_factor": "ATX",
+          "efficiency": "80+ Bronze",
+          "modularity": "Semi",
+          "input_range": "Full",
+          "atx_version": "ATX 2.x"
         }
       ],
       "rationale": "Saved name and specifications compared with: Corsair CX-m 2013 (Green Label) (430/500/600W, 80+ Bronze, Semi). Listing leaves a generation/label unspecified or uses a blanket brand rating; allow only likely.",
@@ -582,16 +667,21 @@
           "url": null
         },
         {
-          "file": "tests/fixtures/sheet/proper.csv",
-          "gid": "1078495601",
-          "row": 621
+          "file": "tests/fixtures/sheet/proper.csv"
         }
       ],
       "status": "rated",
       "identities": [
         {
-          "gid": "1078495601",
-          "row": 621
+          "brand": "Gamemax",
+          "model": "All PSUs",
+          "wattage": null,
+          "year": null,
+          "form_factor": null,
+          "efficiency": null,
+          "modularity": null,
+          "input_range": null,
+          "atx_version": null
         }
       ],
       "rationale": "Saved name and specifications compared with: Gamemax All PSUs (None, None, None). Listing leaves a generation/label unspecified or uses a blanket brand rating; allow only likely.",
@@ -608,16 +698,21 @@
           "url": null
         },
         {
-          "file": "tests/fixtures/sheet/proper.csv",
-          "gid": "1078495601",
-          "row": 802
+          "file": "tests/fixtures/sheet/proper.csv"
         }
       ],
       "status": "rated",
       "identities": [
         {
-          "gid": "1078495601",
-          "row": 802
+          "brand": "SAMA",
+          "model": "G",
+          "wattage": "650/750W",
+          "year": "2025",
+          "form_factor": "ATX",
+          "efficiency": "80+ Gold",
+          "modularity": "Full",
+          "input_range": "Full",
+          "atx_version": "ATX 3.x"
         }
       ],
       "rationale": "Saved name and specifications compared with: SAMA G (650/750W, 80+ Gold, Full).",
@@ -649,16 +744,21 @@
           "url": "https://tweakers.net/pricewatch/2250016/"
         },
         {
-          "file": "tests/fixtures/sheet/proper.csv",
-          "gid": "1078495601",
-          "row": 1096
+          "file": "tests/fixtures/sheet/proper.csv"
         }
       ],
       "status": "rated",
       "identities": [
         {
-          "gid": "1078495601",
-          "row": 1096
+          "brand": "Zalman",
+          "model": "Megamax II (GV2SE)",
+          "wattage": "500/600/700W",
+          "year": "2024",
+          "form_factor": "ATX",
+          "efficiency": "80+ Bronze",
+          "modularity": "No",
+          "input_range": "230V",
+          "atx_version": "ATX 2.x"
         }
       ],
       "rationale": "Saved name and specifications compared with: Zalman Megamax II (GV2SE) (500/600/700W, 80+ Bronze, No). Listing leaves a generation/label unspecified or uses a blanket brand rating; allow only likely.",
@@ -675,16 +775,21 @@
           "url": "https://tweakers.net/pricewatch/2173190/"
         },
         {
-          "file": "tests/fixtures/sheet/proper.csv",
-          "gid": "1078495601",
-          "row": 412
+          "file": "tests/fixtures/sheet/proper.csv"
         }
       ],
       "status": "rated",
       "identities": [
         {
-          "gid": "1078495601",
-          "row": 412
+          "brand": "Cougar",
+          "model": "GEX",
+          "wattage": "1050W",
+          "year": "2021",
+          "form_factor": "ATX",
+          "efficiency": "80+ Gold",
+          "modularity": "Full",
+          "input_range": "Full",
+          "atx_version": "ATX 2.x"
         }
       ],
       "rationale": "Saved name and specifications compared with: Cougar GEX (1050W, 80+ Gold, Full).",
@@ -701,16 +806,21 @@
           "url": "https://tweakers.net/pricewatch/1938600/"
         },
         {
-          "file": "tests/fixtures/sheet/proper.csv",
-          "gid": "1078495601",
-          "row": 468
+          "file": "tests/fixtures/sheet/proper.csv"
         }
       ],
       "status": "rated",
       "identities": [
         {
-          "gid": "1078495601",
-          "row": 468
+          "brand": "DeepCool (GamerStorm)",
+          "model": "PX G",
+          "wattage": "850/1000/1200W",
+          "year": "2023",
+          "form_factor": "ATX",
+          "efficiency": "80+ Gold",
+          "modularity": "Full",
+          "input_range": "Full",
+          "atx_version": "ATX 3.x"
         }
       ],
       "rationale": "Saved name and specifications compared with: DeepCool (GamerStorm) PX G (850/1000/1200W, 80+ Gold, Full).",
@@ -772,16 +882,21 @@
           "url": "https://tweakers.net/pricewatch/2198328/"
         },
         {
-          "file": "tests/fixtures/sheet/limited.csv",
-          "gid": "931697732",
-          "row": 478
+          "file": "tests/fixtures/sheet/limited.csv"
         }
       ],
       "status": "rated",
       "identities": [
         {
-          "gid": "931697732",
-          "row": 478
+          "brand": "Cougar",
+          "model": "Atlas 2024 (BD)",
+          "wattage": "450-750W",
+          "year": "2024",
+          "form_factor": "ATX",
+          "efficiency": "80+ Bronze",
+          "modularity": "No",
+          "input_range": "Full",
+          "atx_version": "ATX 2.x"
         }
       ],
       "rationale": "Saved name and specifications compared with: Cougar Atlas 2024 (BD) (450-750W, 80+ Bronze, No).",
@@ -873,16 +988,21 @@
           "url": "https://tweakers.net/pricewatch/2184448/"
         },
         {
-          "file": "tests/fixtures/sheet/limited.csv",
-          "gid": "931697732",
-          "row": 1337
+          "file": "tests/fixtures/sheet/limited.csv"
         }
       ],
       "status": "rated",
       "identities": [
         {
-          "gid": "931697732",
-          "row": 1337
+          "brand": "Thermalright",
+          "model": "TR-TB S",
+          "wattage": "450/550/650W",
+          "year": "2022",
+          "form_factor": "ATX",
+          "efficiency": "80+ Bronze",
+          "modularity": "No",
+          "input_range": "Full",
+          "atx_version": "ATX 2.x"
         }
       ],
       "rationale": "Saved name and specifications compared with: Thermalright TR-TB S (450/550/650W, 80+ Bronze, No).",
@@ -914,16 +1034,21 @@
           "url": "https://tweakers.net/pricewatch/420600/"
         },
         {
-          "file": "tests/fixtures/sheet/proper.csv",
-          "gid": "1078495601",
-          "row": 260
+          "file": "tests/fixtures/sheet/proper.csv"
         }
       ],
       "status": "rated",
       "identities": [
         {
-          "gid": "1078495601",
-          "row": 260
+          "brand": "Chieftec/Chieftronic",
+          "model": "Smart GPS-A8",
+          "wattage": "550-700W",
+          "year": "2014",
+          "form_factor": "ATX",
+          "efficiency": "Unrated/None",
+          "modularity": "No",
+          "input_range": "230V",
+          "atx_version": "ATX 2.x"
         }
       ],
       "rationale": "Saved name and specifications compared with: Chieftec/Chieftronic Smart GPS-A8 (550-700W, Unrated/None, No).",
@@ -955,25 +1080,32 @@
           "url": "https://tweakers.net/pricewatch/1711086/"
         },
         {
-          "file": "tests/fixtures/sheet/proper.csv",
-          "gid": "1078495601",
-          "row": 248
-        },
-        {
-          "file": "tests/fixtures/sheet/proper.csv",
-          "gid": "1078495601",
-          "row": 249
+          "file": "tests/fixtures/sheet/proper.csv"
         }
       ],
       "status": "rated",
       "identities": [
         {
-          "gid": "1078495601",
-          "row": 248
+          "brand": "Chieftec/Chieftronic",
+          "model": "Polaris PPS-FC",
+          "wattage": "850/1050/1250W",
+          "year": "2021",
+          "form_factor": "ATX",
+          "efficiency": "80+ Gold",
+          "modularity": "Full",
+          "input_range": "Full",
+          "atx_version": "ATX 2.x"
         },
         {
-          "gid": "1078495601",
-          "row": 249
+          "brand": "Chieftec/Chieftronic",
+          "model": "Polaris ATX 3.0 PPS-FC-A3",
+          "wattage": "850/1050/1250W",
+          "year": "2024",
+          "form_factor": "ATX",
+          "efficiency": "80+ Gold",
+          "modularity": "Full",
+          "input_range": "Full",
+          "atx_version": "ATX 3.x"
         }
       ],
       "rationale": "Saved name and specifications compared with: Chieftec/Chieftronic Polaris PPS-FC (850/1050/1250W, 80+ Gold, Full); Chieftec/Chieftronic Polaris ATX 3.0 PPS-FC-A3 (850/1050/1250W, 80+ Gold, Full). Listing leaves a generation/label unspecified or uses a blanket brand rating; allow only likely.",
@@ -1050,16 +1182,21 @@
           "url": "https://tweakers.net/pricewatch/2118870/"
         },
         {
-          "file": "tests/fixtures/sheet/proper.csv",
-          "gid": "1078495601",
-          "row": 759
+          "file": "tests/fixtures/sheet/proper.csv"
         }
       ],
       "status": "rated",
       "identities": [
         {
-          "gid": "1078495601",
-          "row": 759
+          "brand": "Phanteks",
+          "model": "AMP GH Gold",
+          "wattage": "750/850W",
+          "year": "2024",
+          "form_factor": "ATX",
+          "efficiency": "80+ Gold",
+          "modularity": "Full",
+          "input_range": "Full",
+          "atx_version": "ATX 3.x"
         }
       ],
       "rationale": "Saved name and specifications compared with: Phanteks AMP GH Gold (750/850W, 80+ Gold, Full).",

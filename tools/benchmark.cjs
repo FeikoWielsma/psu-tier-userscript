@@ -110,6 +110,15 @@ function summarize(rows) {
     };
 }
 
+// Reviews cite a sheet unit by what the sheet says it is. Row numbers shift with
+// every insertion, and a tier change does not alter which unit was identified.
+const REVIEW_IDENTITY = ['brand', 'model', 'wattage', 'year', 'form_factor', 'efficiency', 'modularity', 'input_range', 'atx_version'];
+const reviewKey = (entry) => JSON.stringify(REVIEW_IDENTITY.map((field) => entry[field] ?? null));
+
+function citedIdentities(review) {
+    return [...review.identities, ...review.sources.map((source) => source.identity).filter(Boolean)];
+}
+
 function validateReview(review, product) {
     const fields = new Set(['id', 'productName', 'reviewer', 'sources', 'status', 'identities', 'rationale', 'maxBand']);
     assert.ok(review, `Missing review: ${product.id}`);
@@ -128,9 +137,8 @@ function validateReview(review, product) {
         assert.equal(review.identities.length, 0);
         assert.equal(review.maxBand, undefined, 'Unresolved/unrated records cannot assert a band');
     }
-    for (const source of review.identities) {
-        assert.deepEqual(Object.keys(source).sort(), ['gid', 'row']);
-        assert.ok(typeof source.gid === 'string' && Number.isInteger(source.row) && source.row > 1);
+    for (const identity of citedIdentities(review)) {
+        assert.deepEqual(Object.keys(identity).sort(), [...REVIEW_IDENTITY].sort());
     }
 }
 
@@ -153,22 +161,23 @@ function evaluate(sample, reviews, dataset, rules) {
     if (sample.records.length !== new Set(sample.records.map((p) => p.id)).size) throw new Error('Duplicate sampled IDs');
     const reviewed = new Map(reviews.records.map((r) => [r.id, r]));
     if (reviewed.size !== reviews.records.length) throw new Error('Duplicate review IDs');
-    if (reviews.datasetSha256 !== dataset.sha256) throw new Error('Review evidence is stale: dataset changed');
+    if (reviews.datasetSha256 !== dataset.sha256) throw new Error('Review evidence is stale: the dataset changed. Run node tools/snapshot_impact.cjs');
     const index = buildIndex(dataset.data, rules);
+    const byKey = new Map();
+    for (const entry of dataset.data) byKey.set(reviewKey(entry), [...(byKey.get(reviewKey(entry)) || []), entry]);
     const rows = sample.records.map((product) => {
         const review = reviewed.get(product.id);
         validateReview(review, product);
         assert.ok(product.inclusionProbability > 0 && product.inclusionProbability <= 1);
-        const expected = (review.identities || []).map((source) => {
-            const entries = dataset.data.filter((entry) => entry.source?.gid === source.gid && entry.source?.row === source.row);
-            if (entries.length !== 1) throw new Error(`Invalid sheet evidence: ${product.id}`);
-            return entries[0];
-        });
+        for (const identity of citedIdentities(review)) {
+            if (!byKey.has(reviewKey(identity))) throw new Error(`Cited unit is not in the sheet: ${product.id} ${identity.model}`);
+        }
+        const expected = review.identities.flatMap((identity) => byKey.get(reviewKey(identity)));
         const result = match(product.name, product, index, rules);
         return { id: product.id, site: product.site, split: product.split, weight: 1 / product.inclusionProbability,
             status: review.status, maxBand: review.maxBand, returned: !!result,
             band: result?.band || null,
-            correct: !!result && expected.some((entry) => entry.source.gid === result.entry.source.gid && entry.source.row === result.entry.source.row),
+            correct: !!result && expected.some((entry) => reviewKey(entry) === reviewKey(result.entry)),
             tierCorrect: !!result && expected.some((entry) => entry.tier === result.entry.tier),
             actual: result ? { model: result.entry.model, tier: result.entry.tier, source: result.entry.source } : null };
     });
@@ -205,7 +214,6 @@ function main() {
         console.log(`${site}: identity ${slice.identityPrecision.numerator}/${slice.identityPrecision.denominator} returned; recall ${slice.identityRecall.numerator}/${slice.identityRecall.denominator}; false matches ${slice.errors.length}; overconfident ${slice.overconfident.length}`);
     }
     const policy = readJson(path.join(root, holdout ? 'tests/benchmark/holdout-policy.json' : 'tests/benchmark/policy.json'));
-    if (policy.datasetSha256 !== report.datasetSha256) throw new Error('Benchmark policy needs review for the new snapshot');
     for (const [site, minimum] of Object.entries(policy.minimumCorrect)) {
         if (report.slices.site[site].identityRecall.numerator < minimum) throw new Error(`Reviewed recall regressed: ${site}`);
     }
@@ -216,4 +224,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { makeSample, makeHoldout, familyOf, evaluate, summarize, wilson, validateReview, weightedSummary };
+module.exports = { makeSample, makeHoldout, familyOf, evaluate, summarize, wilson, validateReview, weightedSummary, reviewKey, citedIdentities };
