@@ -336,6 +336,8 @@ class BuildTests(unittest.TestCase):
         for path in (snapshot.ROOT / ".github/workflows").glob("*.yml"):
             workflow = path.read_text(encoding="utf-8")
             self.assertNotIn("npx", workflow, path.name)
+            # ubuntu-latest once moved to a release Playwright did not support.
+            self.assertNotRegex(workflow, r"runs-on: \S+-latest", path.name)
             for action in re.findall(r"uses: (\S+)", workflow):
                 self.assertRegex(action, r"@[0-9a-f]{40}$", path.name)
         tools = json.loads(
