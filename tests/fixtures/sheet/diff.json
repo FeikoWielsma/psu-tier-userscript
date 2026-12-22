@@ -1,477 +1,761 @@
 {
-  "before": 1412,
-  "after": 1418,
-  "removed_or_changed": [
-    [
-      "Corsair",
-      "AX",
-      "850/1000W",
-      "2018",
-      "ATX",
-      "80+ Titanium",
-      "Full",
-      "Full",
-      "ATX 2.x",
-      false,
-      "A+"
-    ],
-    [
-      "Corsair",
-      "AX-i",
-      "1600W",
-      "2018",
-      "ATX",
-      "80+ Titanium",
-      "Full",
-      "Full",
-      "ATX 2.x",
-      false,
-      "A+"
-    ],
-    [
-      "Corsair",
-      "CV",
-      "450/550W",
-      "2019",
-      "ATX",
-      "80+ Bronze",
-      "No",
-      "Full",
-      "ATX 2.x",
-      false,
-      "D"
-    ],
-    [
-      "Corsair",
-      "CV",
-      "650/750W",
-      "2019",
-      "ATX",
-      "80+ Bronze",
-      "No",
-      "Full",
-      "ATX 2.x",
-      false,
-      "C"
-    ],
-    [
-      "Corsair",
-      "TX",
-      "750-1200W",
-      "2024",
-      "ATX",
-      "80+ Gold",
-      "Full",
-      "Full",
-      "ATX 3.x",
-      false,
-      "B"
-    ],
-    [
-      "Cougar",
-      "GX-S",
-      "450-750W",
-      "2016",
-      "ATX",
-      "80+ Gold",
-      "No",
-      "Full",
-      "ATX 2.x",
-      false,
-      "C"
-    ],
-    [
-      "DarkFlash",
-      "GS Bronze",
-      "550/650/750W",
-      "2021",
-      "ATX",
-      "80+ Bronze",
-      "Full",
-      "Full",
-      "ATX 2.x",
-      false,
-      "C"
-    ],
-    [
-      "Gigabyte",
-      "P-G",
-      "650W",
-      "2022",
-      "ATX",
-      "80+ Gold",
-      "No",
-      "Full",
-      "ATX 2.x",
-      false,
-      "C+"
-    ],
-    [
-      "Lian Li",
-      "Edge EG Gold",
-      "750-1200W",
-      "2024",
-      "Other",
-      "80+ Gold",
-      "Full",
-      "Full",
-      "ATX 3.x",
-      false,
-      "A"
-    ],
-    [
-      "Super Flower",
-      "Leadex ATX3+",
-      "1800/2200W",
-      "2025",
-      "ATX",
-      "80+ Titanium",
-      "Full",
-      "230V",
-      "ATX 3.x",
-      false,
-      "A+"
-    ],
-    [
-      "Super Flower",
-      "Leadex VII Gold (XG) V2",
-      "850/1000W",
-      "2026",
-      "ATX",
-      "80+ Gold",
-      "Full",
-      "Full",
-      "ATX 3.x",
-      false,
-      "A+"
-    ],
-    [
-      "Thermaltake",
-      "Toughpower DPS G RGB Titanium",
-      "850/1000W",
-      "2016",
-      "ATX",
-      "80+ Titanium",
-      "Full",
-      "Full",
-      "ATX 2.x",
-      false,
-      "A"
-    ],
-    [
-      "Corsair",
-      "CS",
-      "750W",
-      "2021",
-      "ATX",
-      "80+ Gold",
-      "Full",
-      "Full",
-      "ATX 2.x",
-      true,
-      "B-"
-    ],
-    [
-      "SilverStone",
-      "Zeus ATX 3.1",
-      "1650W",
-      "2024",
-      "ATX",
-      "80+ Titanium",
-      "Full",
-      "Full",
-      "ATX 3.x",
-      true,
-      "A"
-    ],
-    [
-      "Super Flower",
-      "Leadex ATX3+",
-      "1700W",
-      "2025",
-      "ATX",
-      "80+ Titanium",
-      "Full",
-      "Full",
-      "ATX 3.x",
-      true,
-      "A+"
-    ]
+  "before": 1418,
+  "after": 1436,
+  "added": [
+    {
+      "brand": "ADATA XPG",
+      "series": "Core Reactor",
+      "variant": "III",
+      "model": "Core Reactor III",
+      "wattage": "750/850/1000W",
+      "tier": "B+",
+      "is_limited": false,
+      "year": "2026",
+      "form_factor": "ATX",
+      "atx_version": "ATX 3.x",
+      "input_range": "Full",
+      "modularity": "Full",
+      "efficiency": "80+ Gold",
+      "topology": "LLC + SR + DC-DC",
+      "odm": "CWT",
+      "platform": "Custom",
+      "notes": "A significant downgrade in terms of electrical performance over the previous Core Reactor I and II series, mainly due to high ripple exceeding 50mV."
+    },
+    {
+      "brand": "ASRock",
+      "series": "Steel Legend",
+      "variant": "Platinum (SL-P)",
+      "model": "Steel Legend Platinum (SL-P)",
+      "wattage": "1650W",
+      "tier": "A",
+      "is_limited": false,
+      "year": "2026",
+      "form_factor": "ATX",
+      "atx_version": "ATX 3.x",
+      "input_range": "Full",
+      "modularity": "Full",
+      "efficiency": "80+ Platinum",
+      "topology": "LLC + SR + DC-DC",
+      "odm": "HEC",
+      "platform": "Custom",
+      "notes": "Very high component quality, excellent noise profile for the category."
+    },
+    {
+      "brand": "Cooler Master",
+      "series": "Elite",
+      "variant": "Platinum ATX 3.1",
+      "model": "Elite Platinum ATX 3.1",
+      "wattage": "750/850/1000W",
+      "tier": "A",
+      "is_limited": false,
+      "year": "2026",
+      "form_factor": "ATX",
+      "atx_version": "ATX 3.x",
+      "input_range": "Full",
+      "modularity": "Full",
+      "efficiency": "80+ Platinum",
+      "topology": "LLC + SR + DC-DC",
+      "odm": "XHY",
+      "platform": "2506",
+      "notes": "Excellent electrical performance and quiet operation. 12 year warranty."
+    },
+    {
+      "brand": "Corsair",
+      "series": "CX",
+      "variant": "2026 (ATX 3.1)",
+      "model": "CX 2026 (ATX 3.1)",
+      "wattage": "550W",
+      "tier": "E",
+      "is_limited": false,
+      "year": "2026",
+      "form_factor": "ATX",
+      "atx_version": "ATX 3.x",
+      "input_range": "Full",
+      "modularity": "No",
+      "efficiency": "80+ Silver",
+      "topology": "LLC + SR + DC-DC",
+      "odm": "HEC",
+      "platform": "Custom",
+      "notes": "These units suffer from unacceptably poor ripple suppression, leading to over 100mV of ripple under full load, and over 120mV under 110% overload. The OCP triggering points are not configured properly since they allow ripple to exceed the ATX spec. Some components are unidentifiable and/or questionable quality."
+    },
+    {
+      "brand": "Corsair",
+      "series": "CX",
+      "variant": "2026 (ATX 3.1)",
+      "model": "CX 2026 (ATX 3.1)",
+      "wattage": "650/750W",
+      "tier": "E",
+      "is_limited": false,
+      "year": "2026",
+      "form_factor": "ATX",
+      "atx_version": "ATX 3.x",
+      "input_range": "Full",
+      "modularity": "No",
+      "efficiency": "80+ Gold",
+      "topology": "LLC + SR + DC-DC",
+      "odm": "HEC",
+      "platform": "Custom",
+      "notes": null
+    },
+    {
+      "brand": "Corsair",
+      "series": "RM-e",
+      "variant": "Gen 2 2026",
+      "model": "RM-e Gen 2 2026",
+      "wattage": "1200W",
+      "tier": "B+",
+      "is_limited": false,
+      "year": "2026",
+      "form_factor": "ATX",
+      "atx_version": "ATX 3.x",
+      "input_range": "Full",
+      "modularity": "Full",
+      "efficiency": "80+ Platinum",
+      "topology": "LLC + SR + DC-DC",
+      "odm": "CWT",
+      "platform": "Custom",
+      "notes": "Has \"PinProtect\", per-pin OCP for the 12V-2x6 connector. Good electrical performance and a 10 year warranty, but a rifle-bearing fan."
+    },
+    {
+      "brand": "DeepCool (GamerStorm)",
+      "series": "PF",
+      "variant": "D Bronze",
+      "model": "PF D Bronze",
+      "wattage": "600-850W",
+      "tier": "F",
+      "is_limited": false,
+      "year": "2026",
+      "form_factor": "ATX",
+      "atx_version": "ATX 2.x",
+      "input_range": "230V",
+      "modularity": "No",
+      "efficiency": "80+ Bronze",
+      "topology": "DF + SR + DC-DC",
+      "odm": "Helly",
+      "platform": "ATX-0700C rev 1.2",
+      "notes": "Multiple issues on all wattages including faulty OCP and OPP, severely out-of-spec transient response, poor load regulation, and very low component quality."
+    },
+    {
+      "brand": "FSP (Fortron/Sparkle)",
+      "series": "VIC",
+      "variant": "GM2",
+      "model": "VIC GM2",
+      "wattage": "650/750/850W",
+      "tier": "B+",
+      "is_limited": false,
+      "year": "2026",
+      "form_factor": "ATX",
+      "atx_version": "ATX 3.x",
+      "input_range": "Full",
+      "modularity": "Full",
+      "efficiency": "80+ Gold",
+      "topology": "LLC + SR + DC-DC",
+      "odm": "Zhong Yuan Power",
+      "platform": "ZY002?",
+      "notes": "Some components are of questionable quality. Short power good signal."
+    },
+    {
+      "brand": "FSP (Fortron/Sparkle)",
+      "series": "VIC",
+      "variant": "GM2",
+      "model": "VIC GM2",
+      "wattage": "1000/1200W",
+      "tier": "B+",
+      "is_limited": false,
+      "year": "2026",
+      "form_factor": "ATX",
+      "atx_version": "ATX 3.x",
+      "input_range": "Full",
+      "modularity": "Full",
+      "efficiency": "80+ Gold",
+      "topology": "LLC + SR + DC-DC",
+      "odm": "Zhong Yuan Power",
+      "platform": "ZY002 high-wattage?",
+      "notes": "Some components are of questionable quality. Very poor ATX 3.1 excursion response in the 200% test (very close to the limit), especially on the 1000W model."
+    },
+    {
+      "brand": "FSP (Fortron/Sparkle)",
+      "series": "VIC",
+      "variant": "PM2",
+      "model": "VIC PM2",
+      "wattage": "850/1000W",
+      "tier": "B+",
+      "is_limited": false,
+      "year": "2026",
+      "form_factor": "ATX",
+      "atx_version": "ATX 3.x",
+      "input_range": "Full",
+      "modularity": "Full",
+      "efficiency": "80+ Platinum",
+      "topology": "LLC + SR + DC-DC",
+      "odm": "Zhong Yuan Power",
+      "platform": "ZY002 high-wattage?",
+      "notes": "Some components are of questionable quality. Identical to the GM2 internally aside from name with an almost identical efficiency graph."
+    },
+    {
+      "brand": "MSI",
+      "series": "MAG",
+      "variant": "A-GN",
+      "model": "MAG A-GN",
+      "wattage": "650W",
+      "tier": "B-",
+      "is_limited": false,
+      "year": "2024",
+      "form_factor": "ATX",
+      "atx_version": "ATX 2.x",
+      "input_range": "Full",
+      "modularity": "No",
+      "efficiency": "80+ Gold",
+      "topology": "LLC + SR + DC-DC",
+      "odm": "CWT",
+      "platform": "GPW",
+      "notes": "The \"II\" variant is exactly the same internally as the original. 85C bulk cap, rifle bearing fan."
+    },
+    {
+      "brand": "MSI",
+      "series": "MAG",
+      "variant": "A-GN II",
+      "model": "MAG A-GN II",
+      "wattage": "650W",
+      "tier": "B-",
+      "is_limited": false,
+      "year": "2024",
+      "form_factor": "ATX",
+      "atx_version": "ATX 2.x",
+      "input_range": "Full",
+      "modularity": "No",
+      "efficiency": "80+ Gold",
+      "topology": "LLC + SR + DC-DC",
+      "odm": "CWT",
+      "platform": "GPW",
+      "notes": null
+    },
+    {
+      "brand": "NZXT",
+      "series": "C Series",
+      "variant": "Platinum ATX 3.1 2026",
+      "model": "C Series Platinum ATX 3.1 2026",
+      "wattage": "1200W",
+      "tier": "A",
+      "is_limited": false,
+      "year": "2026",
+      "form_factor": "ATX",
+      "atx_version": "ATX 3.x",
+      "input_range": "Full",
+      "modularity": "Full",
+      "efficiency": "80+ Platinum",
+      "topology": "LLC + SR + DC-DC",
+      "odm": "HEC",
+      "platform": "Custom",
+      "notes": null
+    },
+    {
+      "brand": "Ocypus",
+      "series": "Delta",
+      "variant": "P-BD",
+      "model": "Delta P-BD",
+      "wattage": "750/850W",
+      "tier": "C",
+      "is_limited": false,
+      "year": "2025",
+      "form_factor": "ATX",
+      "atx_version": "ATX 3.x",
+      "input_range": "Full",
+      "modularity": "No",
+      "efficiency": "80+ Bronze",
+      "topology": "DF + SSR + DC-DC",
+      "odm": "Andyson",
+      "platform": "P37",
+      "notes": null
+    },
+    {
+      "brand": "Ocypus",
+      "series": "Iota",
+      "variant": "PG-F",
+      "model": "Iota PG-F",
+      "wattage": "750-1200W",
+      "tier": "A",
+      "is_limited": false,
+      "year": "2025",
+      "form_factor": "ATX",
+      "atx_version": "ATX 3.x",
+      "input_range": "Full",
+      "modularity": "Full",
+      "efficiency": "80+ Gold",
+      "topology": "LLC + SR + DC-DC",
+      "odm": "Andyson",
+      "platform": "P32A",
+      "notes": null
+    },
+    {
+      "brand": "Super Flower",
+      "series": "Leadex VIII",
+      "variant": "Platinum Pro",
+      "model": "Leadex VIII Platinum Pro",
+      "wattage": "850/1000/1200W",
+      "tier": "A+",
+      "is_limited": false,
+      "year": "2026",
+      "form_factor": "ATX",
+      "atx_version": "ATX 3.x",
+      "input_range": "Full",
+      "modularity": "Full",
+      "efficiency": "80+ Platinum",
+      "topology": "LLC + SR + DC-DC",
+      "odm": "Super Flower",
+      "platform": "Leadex VIII Platinum (mod. VII)",
+      "notes": "Excellent electrical performance and component quality. Double ball bearing fan. White variants available at all wattages."
+    },
+    {
+      "brand": "Ocypus",
+      "series": "Delta",
+      "variant": "P-BD S",
+      "model": "Delta P-BD S",
+      "wattage": "550-850W",
+      "tier": "C+",
+      "is_limited": true,
+      "year": "2026",
+      "form_factor": "ATX",
+      "atx_version": "ATX 3.x",
+      "input_range": "Full",
+      "modularity": "No",
+      "efficiency": "80+ Bronze",
+      "topology": "DF + SR + DC-DC",
+      "odm": "Andyson",
+      "platform": "P50",
+      "notes": null
+    },
+    {
+      "brand": "Ocypus",
+      "series": "Iota",
+      "variant": "P-GF S",
+      "model": "Iota P-GF S",
+      "wattage": "650-1000W",
+      "tier": "B+",
+      "is_limited": true,
+      "year": "2026",
+      "form_factor": "ATX",
+      "atx_version": "ATX 3.x",
+      "input_range": "Full",
+      "modularity": "Full",
+      "efficiency": "80+ Gold",
+      "topology": "LLC + SR + DC-DC",
+      "odm": "Andyson",
+      "platform": "P59",
+      "notes": null
+    }
   ],
-  "added_or_changed": [
-    [
-      "ASUS",
-      "TUF Platinum",
-      "850/1000W",
-      "2026",
-      "ATX",
-      "80+ Platinum",
-      "Full",
-      "Full",
-      "ATX 3.x",
-      false,
-      "A-"
-    ],
-    [
-      "ASUS",
-      "TUF Platinum",
-      "1200W",
-      "2026",
-      "ATX",
-      "80+ Platinum",
-      "Full",
-      "Full",
-      "ATX 3.x",
-      false,
-      "B+"
-    ],
-    [
-      "Corsair",
-      "AX (Grey Label)",
-      "850/1000W",
-      "2018",
-      "ATX",
-      "80+ Titanium",
-      "Full",
-      "Full",
-      "ATX 2.x",
-      false,
-      "A+"
-    ],
-    [
-      "Corsair",
-      "AX-i (Grey Label)",
-      "1600W",
-      "2018",
-      "ATX",
-      "80+ Titanium",
-      "Full",
-      "Full",
-      "ATX 2.x",
-      false,
-      "A+"
-    ],
-    [
-      "Corsair",
-      "CV (Black Label)",
-      "450/550W",
-      "2019",
-      "ATX",
-      "80+ Bronze",
-      "No",
-      "Full",
-      "ATX 2.x",
-      false,
-      "D"
-    ],
-    [
-      "Corsair",
-      "CV (Black Label)",
-      "650/750W",
-      "2019",
-      "ATX",
-      "80+ Bronze",
-      "No",
-      "Full",
-      "ATX 2.x",
-      false,
-      "C"
-    ],
-    [
-      "Corsair",
-      "TX (Black Label)",
-      "750-1200W",
-      "2024",
-      "ATX",
-      "80+ Gold",
-      "Full",
-      "Full",
-      "ATX 3.x",
-      false,
-      "B"
-    ],
-    [
-      "Cougar",
-      "GX-S (2016)",
-      "450-750W",
-      "2016",
-      "ATX",
-      "80+ Gold",
-      "No",
-      "Full",
-      "ATX 2.x",
-      false,
-      "C"
-    ],
-    [
-      "DarkFlash",
-      "GS Bronze (ATX 2.x)",
-      "550/650/750W",
-      "2021",
-      "ATX",
-      "80+ Bronze",
-      "Full",
-      "Full",
-      "ATX 2.x",
-      false,
-      "C"
-    ],
-    [
-      "FSP (Fortron/Sparkle)",
-      "Mega PM",
-      "850W",
-      "2026",
-      "ATX",
-      "80+ Platinum",
-      "Full",
-      "Full",
-      "ATX 3.x",
-      false,
-      "A"
-    ],
-    [
-      "Gigabyte",
-      "Aorus GP AP-TM PG5 AI TOP",
-      "1600W",
-      "2026",
-      "ATX",
-      "80+ Titanium",
-      "Full",
-      "Full",
-      "ATX 3.x",
-      false,
-      "A+"
-    ],
-    [
-      "Gigabyte",
-      "P-G (2022, No 12V-2x6)",
-      "650W",
-      "2022",
-      "ATX",
-      "80+ Gold",
-      "No",
-      "Full",
-      "ATX 2.x",
-      false,
-      "C+"
-    ],
-    [
-      "Lian Li",
-      "Edge Gold",
-      "750-1200W",
-      "2024",
-      "Other",
-      "80+ Gold",
-      "Full",
-      "Full",
-      "ATX 3.x",
-      false,
-      "A"
-    ],
-    [
-      "NCASE",
-      "SFX",
-      "850W",
-      "2026",
-      "SFX",
-      "80+ Titanium",
-      "Full",
-      "Full",
-      "ATX 3.x",
-      false,
-      "B+"
-    ],
-    [
-      "Super Flower",
-      "Leadex ATX3+",
-      "1700W",
-      "2025",
-      "ATX",
-      "80+ Titanium",
-      "Full",
-      "Full",
-      "ATX 3.x",
-      false,
-      "A+"
-    ],
-    [
-      "Super Flower",
-      "Leadex ATX3+",
-      "/1800/2200W",
-      "2025",
-      "ATX",
-      "80+ Titanium",
-      "Full",
-      "230V",
-      "ATX 3.x",
-      false,
-      "A+"
-    ],
-    [
-      "Super Flower",
-      "Leadex VII Gold (XG) V2",
-      "750/850/1000W",
-      "2026",
-      "ATX",
-      "80+ Gold",
-      "Full",
-      "Full",
-      "ATX 3.x",
-      false,
-      "A+"
-    ],
-    [
-      "Corsair",
-      "CS (Black Label)",
-      "750W",
-      "2021",
-      "ATX",
-      "80+ Gold",
-      "Full",
-      "Full",
-      "ATX 2.x",
-      true,
-      "B-"
-    ],
-    [
-      "SilverStone",
-      "Zeus ATX 3.1 (2024)",
-      "1650W",
-      "2024",
-      "ATX",
-      "80+ Titanium",
-      "Full",
-      "Full",
-      "ATX 3.x",
-      true,
-      "A"
-    ],
-    [
-      "Thermaltake",
-      "AX",
-      "3200W",
-      "2026",
-      "ATX",
-      "80+ Platinum",
-      "Full",
-      "230V",
-      "ATX 3.x",
-      true,
-      "B+"
-    ],
-    [
-      "Thermaltake",
-      "Toughpower DPS G RGB Titanium",
-      "850/1000W",
-      "2016",
-      "ATX",
-      "80+ Titanium",
-      "Full",
-      "Full",
-      "ATX 2.x",
-      true,
-      "A"
-    ]
+  "removed": [],
+  "changed": [
+    {
+      "brand": "DarkFlash",
+      "model": "Perfectmost",
+      "wattage": "650/750/850W",
+      "changes": {
+        "odm": [
+          "Zhong Yuan",
+          "Zhong Yuan Power"
+        ]
+      }
+    },
+    {
+      "brand": "DarkFlash",
+      "model": "Perfectmost",
+      "wattage": "1050W/1250W",
+      "changes": {
+        "odm": [
+          "Zhong Yuan",
+          "Zhong Yuan Power"
+        ]
+      }
+    },
+    {
+      "brand": "DarkFlash",
+      "model": "Upmost",
+      "wattage": "1250W",
+      "changes": {
+        "odm": [
+          "Zhong Yuan",
+          "Zhong Yuan Power"
+        ]
+      }
+    },
+    {
+      "brand": "Gigabyte",
+      "model": "Aorus GP AP-TM PG5 AI TOP",
+      "wattage": "1600W",
+      "changes": {
+        "notes": [
+          "Digital Totem-Pole Bridgeless PFC, very high build quality.",
+          "Digital Totem-Pole Bridgeless PFC, GaN MODFETs, very high build quality."
+        ]
+      }
+    },
+    {
+      "brand": "Lian Li",
+      "model": "SP -P (Platinum)",
+      "wattage": "850/1000W",
+      "changes": {
+        "odm": [
+          "Zhong Yuan",
+          "Zhong Yuan Power"
+        ]
+      }
+    },
+    {
+      "brand": "Lian Li",
+      "model": "SX-P",
+      "wattage": "850/1000/1200W",
+      "changes": {
+        "odm": [
+          "Zhong Yuan",
+          "Zhong Yuan Power"
+        ]
+      }
+    },
+    {
+      "brand": "MSI",
+      "model": "MAG A-PLS PCIE5",
+      "wattage": "1000/1200W",
+      "changes": {
+        "tier": [
+          "A+",
+          "A"
+        ],
+        "notes": [
+          "Has MSI Safeguard, which is per-pin OCP for the 12V-2x6 connector. Quieter noise profile and good overall performance.",
+          "Has MSI Safeguard, (per-pin current monitoring for 12V-2x6.) This alerts the user to an overload or current imbalance, but cannot shut down without user input."
+        ]
+      }
+    },
+    {
+      "brand": "MSI",
+      "model": "MPG Ai-TS PCIE5",
+      "wattage": "1300/1600W",
+      "changes": {
+        "tier": [
+          "A",
+          "A+"
+        ],
+        "notes": [
+          "Interleaved PFC, semi-digital. Has MSI Safeguard, which is per-pin OCP for the 12V-2x6 connector.",
+          "Interleaved PFC, semi-digital. Has MSI Safeguard+, which is per-pin OCP for the 12V-2x6 connector that can shut the system down without user input."
+        ]
+      }
+    },
+    {
+      "brand": "Super Flower",
+      "model": "Zillion DB Bronze",
+      "wattage": "550W",
+      "changes": {
+        "odm": [
+          "Zhong Yuan",
+          "Zhong Yuan Power"
+        ]
+      }
+    },
+    {
+      "brand": "Super Flower",
+      "model": "Zillion DB Bronze",
+      "wattage": "650W",
+      "changes": {
+        "odm": [
+          "Zhong Yuan",
+          "Zhong Yuan Power"
+        ]
+      }
+    },
+    {
+      "brand": "Super Flower",
+      "model": "Zillion DW White",
+      "wattage": "550/650W",
+      "changes": {
+        "odm": [
+          "Zhong Yuan",
+          "Zhong Yuan Power"
+        ]
+      }
+    },
+    {
+      "brand": "Super Flower",
+      "model": "Zillion FG Gold ATX 3.1",
+      "wattage": "850W",
+      "changes": {
+        "notes": [
+          "Excessive ripple at ultra low loads. The PSU is designed by Zhong Yuan Power, but is manufactured by RSY. 5 year warranty in the US via Newegg.",
+          "Excessive ripple at ultra low loads. The PSU is designed by Zhong Yuan Power Power, but is manufactured by RSY. 5 year warranty in the US via Newegg."
+        ]
+      }
+    },
+    {
+      "brand": "Super Flower",
+      "model": "Zillion FP",
+      "wattage": "1200W",
+      "changes": {
+        "odm": [
+          "Zhong Yuan",
+          "Zhong Yuan Power"
+        ]
+      }
+    },
+    {
+      "brand": "Super Flower",
+      "model": "Zillion SFX ATX 3.1",
+      "wattage": "750W",
+      "changes": {
+        "odm": [
+          "Zhong Yuan",
+          "Zhong Yuan Power"
+        ]
+      }
+    },
+    {
+      "brand": "Super Flower",
+      "model": "Zillion SFX ATX 3.1",
+      "wattage": "850W",
+      "changes": {
+        "odm": [
+          "Zhong Yuan",
+          "Zhong Yuan Power"
+        ]
+      }
+    },
+    {
+      "brand": "Thermaltake",
+      "model": "SMART White Label",
+      "wattage": "430-700W",
+      "changes": {
+        "notes": [
+          "Black casing, white sticker. Unknown number of suppliers. Tested units have malfunctioning OCP, OPP, and SCP. Units also present with CCA cabling.",
+          "Black casing, white sticker. Unknown number of suppliers. Tested units have malfunctioning OCP, OPP, and SCP. Units also present with CCS cabling."
+        ]
+      }
+    },
+    {
+      "brand": "Abko (Abkoncore)",
+      "model": "Ultimate GX ATX 3.0",
+      "wattage": "850W",
+      "changes": {
+        "odm": [
+          "Zhong Yuan",
+          "Zhong Yuan Power"
+        ]
+      }
+    },
+    {
+      "brand": "DarkFlash",
+      "model": "Upmost",
+      "wattage": "750/850W",
+      "changes": {
+        "odm": [
+          "Zhong Yuan",
+          "Zhong Yuan Power"
+        ]
+      }
+    },
+    {
+      "brand": "Rosewill",
+      "model": "VNG",
+      "wattage": "650W",
+      "changes": {
+        "odm": [
+          "Andyson?",
+          "Andyson"
+        ],
+        "platform": [
+          "P59?",
+          "Costdown P39"
+        ],
+        "notes": [
+          "Believed to be a non-modular VMG. No info at this time.",
+          "Significant costdown P39 with changes to numerous part specifications (Bridge rectifiers, Capacitors, MOSFETs, heatsinks, etc),"
+        ]
+      }
+    },
+    {
+      "brand": "Rosewill",
+      "model": "VMG",
+      "wattage": "1000W",
+      "changes": {
+        "platform": [
+          "P59?",
+          "P59"
+        ],
+        "notes": [
+          "Assumed to be based on the same platform as the 750/850W variants. Need internal shots to confirm this before tiering.",
+          "The 1000W variant of the platform used in this unit isn't tested, so it cannot be tiered until testing becomes available."
+        ]
+      }
+    },
+    {
+      "brand": "Super Flower",
+      "model": "Zillion DB Bronze ATX 3.1",
+      "wattage": "750/850W",
+      "changes": {
+        "odm": [
+          "Zhong Yuan",
+          "Zhong Yuan Power"
+        ]
+      }
+    },
+    {
+      "brand": "Super Flower",
+      "model": "Zillion DB Silver ATX 3.1",
+      "wattage": "650/750/850W",
+      "changes": {
+        "odm": [
+          "Zhong Yuan",
+          "Zhong Yuan Power"
+        ]
+      }
+    },
+    {
+      "brand": "Super Flower",
+      "model": "Zillion FG Gold",
+      "wattage": "650W",
+      "changes": {
+        "odm": [
+          "Zhong Yuan",
+          "Zhong Yuan Power"
+        ]
+      }
+    },
+    {
+      "brand": "Super Flower",
+      "model": "Zillion FG Gold",
+      "wattage": "750W",
+      "changes": {
+        "odm": [
+          "Zhong Yuan",
+          "Zhong Yuan Power"
+        ]
+      }
+    },
+    {
+      "brand": "Cooler Master",
+      "model": "MWE V4 Gold",
+      "wattage": "750/850/1000W",
+      "changes": {
+        "tier": [
+          "A-",
+          "B+"
+        ],
+        "is_limited": [
+          true,
+          false
+        ],
+        "odm": [
+          "Gospower",
+          "Gospower/CM"
+        ],
+        "notes": [
+          "Need proper review before confirming the tier.",
+          "Includes \"GPU Shield\", a form of current monitoring for the 12V-2x6 connector. See explanation here. Some review samples show 12V ripple exceeding 50mV."
+        ]
+      }
+    },
+    {
+      "brand": "Lian Li",
+      "model": "RS-G",
+      "wattage": "1000/1200W",
+      "changes": {
+        "efficiency": [
+          "80+ Platinum",
+          "80+ Gold"
+        ]
+      }
+    },
+    {
+      "brand": "Corsair",
+      "model": "RM-e Gen 1 2022",
+      "wattage": "750/850/1000W",
+      "changes": {
+        "variant": [
+          "2022",
+          "Gen 1 2022"
+        ],
+        "model": [
+          "RM-e 2022",
+          "RM-e Gen 1 2022"
+        ]
+      }
+    },
+    {
+      "brand": "Corsair",
+      "model": "RM-e Gen 1 2023 (ATX 3.0)",
+      "wattage": "750-1200W",
+      "changes": {
+        "variant": [
+          "2023 (\"Gen 5\")",
+          "Gen 1 2023 (ATX 3.0)"
+        ],
+        "model": [
+          "RM-e 2023 (\"Gen 5\")",
+          "RM-e Gen 1 2023 (ATX 3.0)"
+        ]
+      }
+    },
+    {
+      "brand": "Corsair",
+      "model": "RM-e Gen 2 2025 (\"ATX 3.1\")",
+      "wattage": "650-1000W",
+      "changes": {
+        "variant": [
+          "2025 (\"ATX 3.1\")",
+          "Gen 2 2025 (\"ATX 3.1\")"
+        ],
+        "model": [
+          "RM-e 2025 (\"ATX 3.1\")",
+          "RM-e Gen 2 2025 (\"ATX 3.1\")"
+        ]
+      }
+    },
+    {
+      "brand": "NZXT",
+      "model": "C Series Platinum ATX 3.1 2024",
+      "wattage": "1500W",
+      "changes": {
+        "variant": [
+          "Platinum ATX 3.1",
+          "Platinum ATX 3.1 2024"
+        ],
+        "model": [
+          "C Series Platinum ATX 3.1",
+          "C Series Platinum ATX 3.1 2024"
+        ],
+        "notes": [
+          "US serial range: [52258Z0280 0001~52258Z0280] SHIPPED WITH WRONG SATA PINOUT! Semi-digital, interleaved PFC, maglev bearing fan.",
+          "Mediocre ripple performance on the 12V rail at 100% and 110% loads."
+        ]
+      }
+    },
+    {
+      "brand": "Ocypus",
+      "model": "Delta P-BD",
+      "wattage": "650W",
+      "changes": {
+        "wattage": [
+          "650/750/850W",
+          "650W"
+        ],
+        "tier": [
+          "C",
+          "C-"
+        ],
+        "is_limited": [
+          true,
+          false
+        ],
+        "atx_version": [
+          "ATX 3.x",
+          "ATX 2.x"
+        ],
+        "notes": [
+          null,
+          "Not recommended for use with systems that rely on the -12V rail, as its voltage regulation goes out of specification under higher loads. (-13.16V at max)"
+        ]
+      }
+    }
   ],
   "identity_fields": [
     "brand",

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         PSU Tier Badges (PCPartPicker & Tweakers)
 // @namespace    https://github.com/FeikoWielsma/psu-tier-userscript
-// @version      2.0.18
+// @version      2.0.19
 // @description  Show SPL's PSU Tier List ratings as badges on PCPartPicker and Tweakers, with match details and uncertainty.
 // @author       Feiko Wielsma
 // @match        https://pcpartpicker.com/products/power-supply/*
@@ -193,18 +193,20 @@
         popup.style.top = (Math.max(8, Math.min(rect.bottom + 5, window.innerHeight - popup.offsetHeight - 8)) + window.scrollY) + 'px';
         popup.style.left = (Math.max(8, Math.min(rect.left, window.innerWidth - popup.offsetWidth - 8)) + window.scrollX) + 'px';
 
-        const close = () => {
+        // Return focus to the badge only when the popup itself was dismissed.
+        // After an outside click it belongs to whatever the user clicked.
+        const close = (returnFocus = false) => {
             popup.remove();
             document.removeEventListener('click', outside);
             document.removeEventListener('keydown', keyboard);
             if (closeActivePopup === close) closeActivePopup = null;
-            if (anchor.isConnected) anchor.focus();
+            if (returnFocus && anchor.isConnected) anchor.focus();
         };
         const outside = (e) => { if (!popup.contains(e.target)) close(); };
-        const keyboard = (e) => { if (e.key === 'Escape') close(); };
+        const keyboard = (e) => { if (e.key === 'Escape') close(true); };
         closeActivePopup = close;
         const closeButton = popup.querySelector('#psu-popup-close');
-        closeButton.onclick = close;
+        closeButton.onclick = () => close(true);
         closeButton.focus();
         document.addEventListener('click', outside);
         document.addEventListener('keydown', keyboard);

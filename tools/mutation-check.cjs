@@ -1,4 +1,4 @@
-// Deliberately break three safety decisions in memory and prove public-behavior
+// Deliberately break each safety decisions in memory and prove public-behavior
 // assertions detect each regression. Never edit the real source or artifacts.
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
@@ -17,6 +17,11 @@ const mutations = [
         after: 'const ambiguous = false;',
         verify: (matcher) => assert.equal(matcher.match('Example Alpha', { wattage: 850 }, matcher.buildIndex([
             { brand: 'Example', model: 'Alpha V2', wattage: '850W', tier: 'A' }
+        ], rules)).band, 'likely') },
+    { name: 'sibling ambiguity', before: '      || fitsWithoutWinnersName(s)\n', after: '',
+        verify: (matcher) => assert.equal(matcher.match('Example Hydro', { wattage: 850 }, matcher.buildIndex([
+            { brand: 'Example', model: 'Hydro K', wattage: '850W', tier: 'E' },
+            { brand: 'Example', model: 'Hydro Mega', wattage: '850W', tier: 'C' }
         ], rules)).band, 'likely') },
     { name: 'wattage rejection', before: 'if (!wattageOk(entry.wattage, productWattage)) continue;',
         after: 'if (false) continue;',

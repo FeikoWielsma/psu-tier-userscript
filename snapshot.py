@@ -9,7 +9,9 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import tempfile
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -88,41 +90,104 @@ def verify_snapshot():
     return metadata
 
 
+def committed_data():
+    """The snapshot as last committed, so a repeated refresh keeps the full diff."""
+    try:
+        name = SNAPSHOT.relative_to(ROOT).as_posix()
+        shown = subprocess.run(
+            ["git", "show", f"HEAD:{name}"], cwd=ROOT, capture_output=True, check=True
+        )
+    except (ValueError, OSError, subprocess.CalledProcessError):
+        return load_data()  # not a git checkout, or no commit yet
+    return validate_data(json.loads(shown.stdout.decode("utf-8")))
+
+
+# Rows are paired from the most to the least specific key, so a renamed or
+# re-rated unit is reported as one change instead of a removal plus an addition.
+PAIRING_KEYS = (
+    ("brand", "model", "wattage", "year", "efficiency", "atx_version", "form_factor", "is_limited"),
+    ("brand", "model", "wattage", "year"),
+    ("brand", "model", "wattage"),
+    ("brand", "series", "wattage", "year", "efficiency", "odm", "platform"),
+    ("brand", "model", "year"),
+)
+
+
+def content(entry):
+    """Everything the sheet says about a unit; row numbers are only its position."""
+    return {key: value for key, value in entry.items() if key != "source"}
+
+
+def pair_entries(before, after):
+    old, new = list(before), list(after)
+    pairs = []
+    for fields in (None, *PAIRING_KEYS):
+
+        def key(entry, fields=fields):
+            chosen = content(entry)
+            return json.dumps(chosen if fields is None else [chosen.get(f) for f in fields])
+
+        waiting = defaultdict(list)
+        for entry in old:
+            waiting[key(entry)].append(entry)
+        unpaired = []
+        for entry in new:
+            candidates = waiting[key(entry)]
+            if candidates:
+                pairs.append((candidates.pop(0), entry))
+            else:
+                unpaired.append(entry)
+        old = [entry for group in waiting.values() for entry in group]
+        new = unpaired
+    return pairs, old, new
+
+
+def quality(entries):
+    # Count duplicate identities rather than hiding them in a set.
+    counts = Counter(json.dumps([e.get(k) for k in IDENTITY_FIELDS]) for e in entries)
+    tiers = defaultdict(set)
+    for entry in entries:
+        identity = json.dumps([entry.get(k) for k in IDENTITY_FIELDS if k != "tier"])
+        tiers[identity].add(entry.get("tier"))
+    return {
+        "missing_fields": {
+            key: sum(e.get(key) in (None, "") for e in entries) for key in IDENTITY_FIELDS
+        },
+        "duplicate_identities": [
+            {"identity": json.loads(key), "count": count}
+            for key, count in sorted(counts.items())
+            if count > 1
+        ],
+        "conflicting_tiers": [
+            {"identity_without_tier": json.loads(key), "tiers": sorted(values)}
+            for key, values in sorted(tiers.items())
+            if len(values) > 1
+        ],
+    }
+
+
 def semantic_diff(before, after):
-    from collections import Counter, defaultdict
-
-    def keyed(entries):
-        # Count duplicate identities rather than hiding them in a set.
-        return Counter(json.dumps([e.get(k) for k in IDENTITY_FIELDS]) for e in entries)
-
-    def quality(entries):
-        counts = keyed(entries)
-        tiers = defaultdict(set)
-        for entry in entries:
-            identity = json.dumps([entry.get(k) for k in IDENTITY_FIELDS if k != "tier"])
-            tiers[identity].add(entry.get("tier"))
-        return {
-            "missing_fields": {
-                key: sum(e.get(key) in (None, "") for e in entries) for key in IDENTITY_FIELDS
-            },
-            "duplicate_identities": [
-                {"identity": json.loads(key), "count": count}
-                for key, count in sorted(counts.items())
-                if count > 1
-            ],
-            "conflicting_tiers": [
-                {"identity_without_tier": json.loads(key), "tiers": sorted(values)}
-                for key, values in sorted(tiers.items())
-                if len(values) > 1
-            ],
-        }
-
-    old, new = keyed(before), keyed(after)
+    """Every content change, including notes and platform; never mere row moves."""
+    pairs, removed, added = pair_entries(before, after)
+    changed = []
+    for old, new in pairs:
+        was, now = content(old), content(new)
+        fields = [key for key in now if was.get(key) != now[key]]
+        if fields:
+            changed.append(
+                {
+                    "brand": new["brand"],
+                    "model": new["model"],
+                    "wattage": new.get("wattage"),
+                    "changes": {key: [was.get(key), now[key]] for key in fields},
+                }
+            )
     return {
         "before": len(before),
         "after": len(after),
-        "removed_or_changed": [json.loads(k) for k in (old - new).elements()],
-        "added_or_changed": [json.loads(k) for k in (new - old).elements()],
+        "added": [content(entry) for entry in added],
+        "removed": [content(entry) for entry in removed],
+        "changed": changed,
         "identity_fields": IDENTITY_FIELDS,
         "quality_before": quality(before),
         "quality_after": quality(after),
@@ -130,7 +195,7 @@ def semantic_diff(before, after):
 
 
 def refresh():
-    before = load_data()
+    before = committed_data()
     with tempfile.TemporaryDirectory() as directory:
         stage = Path(directory)
         entries = []
@@ -152,6 +217,9 @@ def refresh():
             updates[METADATA.parent / f"{name}.csv"] = raw
         validate_data(entries)
         dataset = json_bytes(entries)
+        if SNAPSHOT.exists() and dataset == SNAPSHOT.read_bytes():
+            print("The sheet has not changed since this snapshot.")
+            return
         metadata.update(entries=len(entries), dataset_sha256=sha256(dataset))
         report = semantic_diff(before, entries)
         updates[METADATA.parent / "diff.json"] = json_bytes(report)
@@ -171,8 +239,10 @@ def refresh():
                 else:
                     atomic_write(path, content)
             raise
-    print(json.dumps(report, indent=2))
-    print("Review and commit the snapshot, CSV evidence, metadata and semantic diff together.")
+    counts = {key: len(report[key]) for key in ("added", "removed", "changed")}
+    print(json.dumps(counts))
+    print(f"Details: {(METADATA.parent / 'diff.json').relative_to(METADATA.parents[3])}")
+    print("Next: node tools/snapshot_impact.cjs")
 
 
 def atomic_write(path, content):

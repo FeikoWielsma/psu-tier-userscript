@@ -27,6 +27,7 @@ Thumbs.db
 
 # Generated artifacts (rebuilt by the pipeline; the committed deterministic
 # snapshot for tests lives in tests/fixtures/sample_psu_data.json)
+# (the first six are leftovers of the old download path; nothing reads them)
 psu_tier.csv
 psu_tier_limited.csv
 psu_tier.html

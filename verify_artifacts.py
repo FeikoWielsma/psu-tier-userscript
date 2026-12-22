@@ -30,6 +30,9 @@ def validation_inputs():
             "tools/check.cjs",
             "tools/mutation-check.cjs",
             "tools/benchmark.cjs",
+            "tools/snapshot_impact.cjs",
+            "tools/release/package.json",
+            "tools/release/package-lock.json",
             "tools/tweakers_seed.json",
         )
     }

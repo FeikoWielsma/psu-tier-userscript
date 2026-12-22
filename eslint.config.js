@@ -1,4 +1,6 @@
+const path = require('node:path');
 const js = require('@eslint/js');
+const { includeIgnoreFile } = require('eslint/config');
 const globals = require('globals');
 
 module.exports = [
@@ -13,19 +15,12 @@ module.exports = [
       'no-throw-literal': 'error'
     }
   },
+  // Anything git ignores is generated, downloaded or scratch: never lint it.
+  includeIgnoreFile(path.join(__dirname, '.gitignore')),
   {
     // The userscript template has intentional /*__...__*/ placeholders and is
-    // only valid after assembly; generated artifacts and deps are not linted.
-    ignores: [
-      'src/userscript.template.js',
-      'psutier.user.js',
-      'psu_data_var.js',
-      'dist-extension/**',
-      'dist-tweakers/**',
-      'tweakers_html/**',          // manually-saved Tweakers pages (scratch input)
-      'tools/saved-tweakers/**',
-      'node_modules/**'
-    ]
+    // only valid after assembly.
+    ignores: ['src/userscript.template.js']
   },
   {
     // Shared modules: run inlined in the browser AND required under Node, so

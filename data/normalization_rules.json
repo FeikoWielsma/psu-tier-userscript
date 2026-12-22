@@ -203,6 +203,24 @@
   ],
   "aliases": [
     {
+      "pattern": "\\brm\\s*(\\d{3,4})e\\s+v2\\b",
+      "replace": "RM$1e (2023)",
+      "flags": "ig",
+      "explains": [
+        "2"
+      ],
+      "note": "Tweakers' 'RM850e V2' is the 2023 RM-e: its Pricewatch ids (1923458/1923460) sit among 2023 launches, the (2025) units are listed separately, and the sheet has a 1200W only for 2023."
+    },
+    {
+      "pattern": "\\blitepower\\s+gen\\s*2\\b",
+      "replace": "Litepower New",
+      "flags": "ig",
+      "explains": [
+        "2"
+      ],
+      "note": "The sheet's only Litepower row is the second generation, named 'New (2016+)'."
+    },
+    {
       "pattern": "(\\bvengeance\\s+)(\\d{3,4})m\\b",
       "replace": "$1$2",
       "flags": "ig",
@@ -293,10 +311,10 @@
       "note": "Split Gigabyte UD wattage codes while preserving suffixes; Ultra Durable is stripped on both sides."
     },
     {
-      "pattern": "\\b(\\d{3,4})\\s*g\\b",
+      "pattern": "\\b(\\d{3,4})\\s*g\\b(?!\\+)",
       "replace": "$1 gold",
       "flags": "ig",
-      "note": "ASUS TUF '850G' suffix denotes Gold efficiency"
+      "note": "ASUS TUF '850G' suffix denotes Gold efficiency; EVGA 'G+' is a model name, not a grade"
     },
     {
       "pattern": "\\bgaming\\b",
@@ -478,6 +496,13 @@
       "ve",
       "elite",
       "core"
+    ],
+    "editionWords": [
+      "pro",
+      "plus",
+      "lite",
+      "max",
+      "ultra"
     ],
     "revisionWords": [
       "new",

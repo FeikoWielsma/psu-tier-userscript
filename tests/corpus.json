@@ -87,7 +87,7 @@
     "wattage": 1200,
     "site": "pcpp",
     "expectTier": "B+",
-    "note": "The 1200P code denotes Platinum; verified sheet proper row 169. Gold/Aura entries are different models.",
+    "note": "The 1200P code denotes Platinum; verified against the sheet. Gold/Aura entries are different models.",
     "expectModel": "ROG Strix Platinum"
   },
   {
@@ -133,7 +133,7 @@
     "expectTier": "F",
     "minBand": "likely",
     "expectModel": "SMART White Label",
-    "note": "The unqualified 600W Smart title matches proper sheet row 1006; the D-tier SMART RGB requires RGB identity evidence."
+    "note": "The unqualified 600W Smart title matches the sheet's White Label unit; the D-tier SMART RGB requires RGB identity evidence."
   },
   {
     "name": "Thermaltake Toughpower GF3 850W",
@@ -615,7 +615,7 @@
     "expectLimited": true,
     "minBand": "strong",
     "expectModel": "UD-GM",
-    "note": "The 1000W base UD-GM is a limited rating (limited row 770); proper PG5 entries are distinct models."
+    "note": "The 1000W base UD-GM is a limited rating; proper PG5 entries are distinct models."
   },
   {
     "name": "Gigabyte UD750GM",
@@ -838,7 +838,7 @@
     "modular": "Full",
     "site": "tweakers",
     "expectTier": "B+",
-    "expectModel": "RM-e 2025 (\"ATX 3.1\")",
+    "expectModel": "RM-e Gen 2 2025 (\"ATX 3.1\")",
     "minBand": "strong"
   },
   {
@@ -1033,14 +1033,14 @@
   {
     "name": "Lian Li Rotational Shift 1000W, geen hub, Wit",
     "wattage": 1000,
-    "efficiency": "Platinum",
-    "efficiencyNote": "1.000W (80 Plus Platinum) • volledig modulair",
+    "efficiency": "Gold, Platinum",
+    "efficiencyNote": "1.000W (Cybenetics ETA Platinum (230V)) • volledig modulair",
     "modular": "Full",
     "site": "tweakers",
     "expectTier": "A",
     "expectModel": "RS-G",
     "minBand": "strong",
-    "note": "Rotational Shift must match Lian Li RS-G in sheet"
+    "note": "Rotational Shift must match Lian Li RS-G in sheet: 80 PLUS Gold, Cybenetics Platinum. Signals as captured from the Tweakers row."
   },
   {
     "name": "FSP Vita BD 850W, niet-modulair",
@@ -1215,5 +1215,162 @@
     "name": "Cooler Master MWE Gold 850 V9",
     "wattage": 850,
     "expectTier": null
+  },
+  {
+    "name": "EVGA SuperNOVA 1300 G+",
+    "wattage": 1300,
+    "efficiency": "80+ Gold",
+    "formFactor": "ATX",
+    "modular": "Full",
+    "site": "pcpp",
+    "expectTier": "A",
+    "expectModel": "SuperNOVA G+ (G1+)",
+    "expectLimited": true,
+    "forbidModels": [
+      "SuperNOVA GT",
+      "SuperNOVA G2"
+    ],
+    "note": "'G+' is a model name; it must not be rewritten to Gold."
+  },
+  {
+    "name": "EVGA SuperNOVA 750 G+",
+    "wattage": 750,
+    "efficiency": "80+ Gold",
+    "formFactor": "ATX",
+    "modular": "Full",
+    "site": "pcpp",
+    "expectTier": "B-",
+    "expectModel": "SuperNOVA G+ (G1+)",
+    "forbidModels": [
+      "SuperNOVA GA",
+      "SuperNOVA GT"
+    ]
+  },
+  {
+    "name": "FSP Hydro 700W",
+    "wattage": 700,
+    "efficiency": "Bronze",
+    "modular": "No",
+    "site": "tweakers",
+    "expectTier": [
+      "E",
+      "C"
+    ],
+    "maxBand": "likely",
+    "expectContested": true,
+    "note": "Hydro K and Hydro PRO both fit a title that names neither."
+  },
+  {
+    "name": "SeaSonic FOCUS",
+    "wattage": 850,
+    "efficiency": "80+ Gold",
+    "formFactor": "ATX",
+    "modular": "Semi",
+    "site": "pcpp",
+    "expectTier": "A",
+    "expectModel": "Focus GM",
+    "maxBand": "likely",
+    "expectAmbiguous": true
+  },
+  {
+    "name": "Corsair RM850e V2",
+    "wattage": 850,
+    "efficiency": "Gold",
+    "modular": "Full",
+    "site": "tweakers",
+    "expectTier": "B+",
+    "expectModel": "RM-e Gen 1 2023 (ATX 3.0)",
+    "maxBand": "likely",
+    "forbidModels": [
+      "RM-e Gen 2 2025 (\"ATX 3.1\")"
+    ],
+    "note": "Tweakers' V2 is the 2023 revision, not the sheet's Gen 2."
+  },
+  {
+    "name": "Corsair RM850e Gen 2",
+    "wattage": 850,
+    "efficiency": "80+ Gold",
+    "modular": "Full",
+    "site": "pcpp",
+    "expectTier": "B+",
+    "expectModel": "RM-e Gen 2 2025 (\"ATX 3.1\")",
+    "minBand": "strong",
+    "forbidModels": [
+      "RM-e Gen 1 2022",
+      "RM-e Gen 1 2023 (ATX 3.0)"
+    ]
+  },
+  {
+    "name": "Corsair RM850e V3",
+    "wattage": 850,
+    "efficiency": "Gold",
+    "modular": "Full",
+    "site": "tweakers",
+    "expectTier": null,
+    "note": "Only the documented V2 translation is allowed."
+  },
+  {
+    "name": "Thermaltake Litepower GEN2 230V",
+    "wattage": 450,
+    "modular": "No",
+    "formFactor": "ATX",
+    "site": "pcpp",
+    "expectTier": "F",
+    "expectModel": "Litepower New (2016+)",
+    "maxBand": "likely"
+  },
+  {
+    "name": "Super Flower Leadex VIII Platinum 1000W",
+    "wattage": 1000,
+    "efficiency": "Platinum",
+    "site": "tweakers",
+    "expectTier": "A+",
+    "expectModel": "Leadex VIII Platinum Pro",
+    "maxBand": "likely",
+    "expectAmbiguous": true,
+    "note": "The sheet rates only the Pro."
+  },
+  {
+    "name": "Super Flower Leadex VIII Platinum Pro 1000W",
+    "wattage": 1000,
+    "efficiency": "Platinum",
+    "site": "tweakers",
+    "expectTier": "A+",
+    "expectModel": "Leadex VIII Platinum Pro",
+    "minBand": "strong"
+  },
+  {
+    "name": "XPG Core Reactor III 850W",
+    "wattage": 850,
+    "efficiency": "Gold",
+    "modular": "Full",
+    "site": "tweakers",
+    "expectTier": "B+",
+    "expectModel": "Core Reactor III",
+    "minBand": "strong",
+    "forbidModels": [
+      "Core Reactor II"
+    ]
+  },
+  {
+    "name": "Corsair CX650 (2026)",
+    "wattage": 650,
+    "efficiency": "80+ Gold",
+    "modular": "No",
+    "site": "pcpp",
+    "expectTier": "E",
+    "expectModel": "CX 2026 (ATX 3.1)",
+    "minBand": "strong"
+  },
+  {
+    "name": "FSP Group Hydro Ti PRO,Gen 5",
+    "wattage": 1000,
+    "efficiency": "80+ Titanium",
+    "modular": "Full",
+    "site": "pcpp",
+    "expectTier": "A+",
+    "expectModel": "Hydro Ti Pro",
+    "minBand": "strong",
+    "note": "'Gen 5' is the PCIe connector standard, not a product generation."
   }
 ]

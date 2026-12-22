@@ -58,6 +58,43 @@ test('all ambiguous candidates survive even when there are more than three alter
     assert.equal(run('Example Alpha', rows).alternates.length, 5);
 });
 
+test('a title that omits the naming word fits every sibling equally well', () => {
+    const rows = [entry('Hydro K', { tier: 'E' }), entry('Hydro Mega', { tier: 'C' })];
+    const vague = run('Example Hydro', rows);
+    assert.equal(vague.band, 'likely');
+    assert.equal(vague.contested, true);
+    assert.equal(run('Example Hydro K', rows).band, 'strong');
+    assert.equal(run('Example Hydro K', rows).entry.model, 'Hydro K');
+    // A redundant family word with no sibling to confuse it with is harmless.
+    assert.equal(run('Example ZX9', [entry('Element ZX9')]).band, 'strong');
+});
+
+test('an omitted edition is uncertain even without a sibling', () => {
+    assert.equal(run('Example Alpha', [entry('Alpha Pro')]).band, 'likely');
+    assert.equal(run('Example Alpha Pro', [entry('Alpha Pro')]).band, 'strong');
+});
+
+test('numbered hardware generations, V revisions and PCIe Gen 5 are separate evidence', () => {
+    const rows = [entry('Alpha Gen 1', { tier: 'C' }), entry('Alpha Gen 2')];
+    assert.equal(run('Example Alpha Gen 2', rows).entry.model, 'Alpha Gen 2');
+    assert.equal(run('Example Alpha Gen 2', rows).band, 'strong');
+    assert.equal(run('Example Alpha', rows).band, 'likely');
+    assert.equal(run('Example Alpha Gen 3', rows), null);
+    assert.equal(run('Example Alpha V2', rows), null);
+    for (const tag of ['Gen 5', 'Gen5', 'PCIe Gen 4', 'PCIe Gen 5.1']) {
+        assert.equal(run(`Example Alpha ${tag}`, [entry('Alpha')]).band, 'strong', tag);
+    }
+});
+
+test('only an alias that declares it may translate a generation, and never strongly', () => {
+    const alias = { pattern: '\\balpha v2\\b', replace: 'Alpha (2023)', flags: 'i' };
+    const rows = [entry('Alpha 2023', { year: '2023' })];
+    const using = (rule) => run('Example Alpha V2', rows, {}, { ...rules, aliases: [rule] });
+    assert.equal(using(alias), null);
+    assert.equal(using({ ...alias, explains: ['3'] }), null);
+    assert.equal(using({ ...alias, explains: ['2'] }).band, 'likely');
+});
+
 test('duplicate sheet rows do not manufacture ambiguity', () => {
     assert.equal(run('Example Alpha', [entry('Alpha'), entry('Alpha')]).band, 'strong');
 });

@@ -9,7 +9,6 @@ src/userscript.template.js:
 Flags:
   --data     select an explicit alternative dataset for local validation
   --output   select the output script path
-  --test     also emit psu_data_var.js for the Node test harness
 """
 
 import argparse
@@ -96,20 +95,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=DATA)
     parser.add_argument("--output", type=Path, default=ROOT / OUTPUT)
-    parser.add_argument("--test", action="store_true")
     args = parser.parse_args()
 
     out = build(args.data)
     with open(args.output, "w", encoding="utf-8", newline="\n") as f:
         f.write(out)
-    print(f"Generated {OUTPUT} ({len(out)} bytes)")
-
-    if args.test:
-        with open(args.data, encoding="utf-8") as f:
-            data_raw = f.read()
-        with open("psu_data_var.js", "w", encoding="utf-8") as f:
-            f.write(f"window.psuData = {data_raw};")
-        print("Generated test artifact: psu_data_var.js")
+    print(f"Generated {args.output} ({len(out)} bytes)")
 
 
 if __name__ == "__main__":
