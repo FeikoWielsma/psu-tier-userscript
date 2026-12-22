@@ -1,0 +1,60 @@
+name: Publish Firefox from GitHub release
+
+# Recovers an AMO upload when the tag workflow validated the zip but Mozilla
+# refused it, for example because a new developer agreement was not accepted.
+# Chrome is left alone; the signed package is added to the GitHub release.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag whose validated psutier-extension.zip to sign
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  firefox:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '20'
+
+      - name: Install locked store publishing tools
+        run: npm ci --prefix tools/release --ignore-scripts
+
+      - name: Download and unpack the validated extension archive
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          gh release download "$TAG" --pattern psutier-extension.zip --pattern release-validation.json
+          expected="$(jq -er '.artifacts["psutier-extension.zip"]' release-validation.json)"
+          echo "$expected  psutier-extension.zip" | sha256sum --check
+          unzip -q psutier-extension.zip -d dist-extension
+          cp -a dist-extension dist-extension-sign
+
+      - name: Sign & publish Firefox extension (AMO)
+        env:
+          AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+          AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        run: |
+          tools/release/node_modules/.bin/web-ext sign --source-dir dist-extension-sign --api-key "$AMO_JWT_ISSUER" --api-secret "$AMO_JWT_SECRET" --channel listed
+          mv web-ext-artifacts/*.xpi ./psutier-extension.xpi
+
+      - name: Verify the signed package and add it to the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          python3 -c "
+          from pathlib import Path
+          from verify_artifacts import verify_signed_extension
+          source = Path('dist-extension')
+          verify_signed_extension(Path('psutier-extension.xpi'), source, {p.name for p in source.iterdir()})
+          "
+          gh release upload "$TAG" psutier-extension.xpi --clobber
